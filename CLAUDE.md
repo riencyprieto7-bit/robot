@@ -1,5 +1,11 @@
 # Reglas del robot
 
 - Toda actualización aprobada se aplica de inmediato y se fuerza: no se espera a que el robot esté desocupado.
-- El Asesor (2.apk) revisa cambios cada minuto (`"s": 61` en `assets/act.json`) y aplica la versión nueva apenas la baja.
-- Las actualizaciones normales salen firmadas desde la Mac (llave ECDSA de `assets/act.json`) y se publican en rpads.co.
+- Los dos robots (1.apk Ventas y 2.apk Asesor) revisan cambios cada minuto (`"s": 61` en `assets/act.json`) y aplican la versión nueva apenas la bajan.
+- Las actualizaciones de contenido salen firmadas desde la Mac (llave ECDSA de `assets/act.json`) y se publican en rpads.co.
+
+## Pendiente cuando se prenda la Mac
+
+- Los instaladores actuales (dic 2026) están firmados con una llave temporal, no con la de la Mac.
+- Volver a sacar 1.apk y 2.apk desde la Mac con su llave, incluyendo: revisión cada 61 s, aplicar sin esperar a que esté desocupado, y el gorro navideño del Asesor.
+- Ese cambio pide desinstalar y reinstalar en cada pantalla una vez.
