@@ -1,0 +1,31 @@
+// Videos de las redes: se ven grandes, con los códigos para seguir a Paradisse siempre a la vista. También sale uno solo, de vez en cuando, mientras nadie toca el robot.
+const RD=ASESOR.redes;
+{const s=document.createElement('style');s.textContent=`#vid{position:absolute;left:0;top:0;width:100%;height:100%;z-index:7;display:flex;flex-direction:column;align-items:center;padding:34px 50px 64px;background:radial-gradient(80% 50% at 50% 34%,#6a2a38,#2a1017 62%,#12070A)}#vid.fin{background:none}#vid.pu{pointer-events:none}#vid .ma{position:relative;flex:1;min-height:0;width:100%}#vid.fin .ma{visibility:hidden}#vid video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .3s}#vid video.va{opacity:1}
+#vid .ba{flex:none;width:100%}#vid h2{font:700 54px/1.1 Play;text-align:center;margin:22px 0 20px}#vid .re{display:flex;justify-content:center}#vid .re div{width:300px;margin:0 13px;text-align:center}#vid .re i{display:block;width:236px;height:236px;margin:0 auto 12px;padding:15px;background:#fff;border-radius:22px}#vid .re svg{width:100%;height:100%;display:block}#vid .re b{display:block;font:800 33px/1.1 Arch}#vid .re span{display:block;font:600 26px/1.2 Arch;color:var(--gris);margin-top:4px;white-space:nowrap}
+#vid .bo{display:flex;justify-content:center;margin-top:24px}#vid .bo button{margin:0 9px;font-size:33px;padding:20px 44px}#vid.pu .bo{display:none}#vid.fin .re i{animation:rsL 1.5s ease-in-out infinite}#vid.fin .re div:nth-child(2) i{animation-delay:.25s}#vid.fin .re div:nth-child(3) i{animation-delay:.5s}@keyframes rsL{50%{transform:scale(1.06)}}.largo #vid .re i{width:270px;height:270px}
+#tv:not(.alto) #vid{flex-direction:row;padding:40px 70px 60px}#tv:not(.alto) #vid .ma{height:100%}#tv:not(.alto) #vid .ba{width:960px}
+.conred #der>*,.conred #tapa b,.conred #tele,.conred #vit{visibility:hidden!important;pointer-events:none!important}.conred #firma{z-index:8}`;document.head.append(s)}
+let finV=null,urlV='',ulV='',bolV=[],tocV=0;
+const hayV=()=>{const m=mmdd();return RD.v.filter(v=>!v.d||(v.d<=v.h?m>=v.d&&m<=v.h:m>=v.d||m<=v.h)).map(v=>v.k)};
+// primero los de temporada; no repite hasta haberlos mostrado todos
+function sigV(){const l=hayV();bolV=bolV.filter(k=>l.includes(k));if(!bolV.length){bolV=l.slice();if(bolV.length>1&&bolV[0]==ulV)bolV.push(bolV.shift())}return ulV=bolV.shift()}
+async function fuenteV(k){if(/^blob:/.test(urlV))URL.revokeObjectURL(urlV);urlV='';return urlV=await archivoU('v',k)}
+function abreV(pu){quitaV();heroe(1);tv.classList.remove('cata');tv.classList.add('conred');const d=document.createElement('div');d.id='vid';d.className='fin'+(pu?' pu':'');d.innerHTML=`<div class=ma><video id=pel playsinline preload=auto></video></div><div class=ba><h2>Seguinos en las redes</h2><div class=re>${RD.r.map(r=>`<div><i>${qrDe(r.u)}</i><b>${E(r.n)}</b><span>${E(r.a)}</span></div>`).join('')}</div><div class=bo><button class=o id=volV>Volver</button></div></div>`;tv.append(d);
+ if(!pu){d.addEventListener('pointerdown',e=>{e.stopPropagation();toque();tocV=0});$('volV').onclick=()=>{tono([740,988],.06);quitaV();inicio(false)};$('pel').onclick=()=>{const v=$('pel');v.paused?v.play():v.pause()}}return d}
+function quitaV(d){const v=$('vid');if(!v||d&&d!=v)return;const p=$('pel');p.onended=p.onerror=null;p.pause();p.removeAttribute('src');p.load();v.remove();tv.classList.remove('conred');if(finV)finV(0);if(/^blob:/.test(urlV))URL.revokeObjectURL(urlV);urlV=''}
+// pone un video y avisa cuando termina (1) o si no se pudo o lo quitaron (0)
+function pasaV(d,k,sigue){return new Promise(async r=>{let t=0,ul=-1,q=0;const ya=x=>{if(finV!=ya)return;finV=null;clearInterval(t);r(x)};if(finV)finV(0);finV=ya;let u;try{u=await fuenteV(k)}catch(e){console.log('video',String(e));return ya(0)}if(finV!=ya||$('vid')!=d)return ya(0);
+ const v=$('pel');v.classList.remove('va');v.onplaying=()=>{v.classList.add('va');d.classList.remove('fin');console.log('red video',k)};v.onended=()=>ya(1);v.onerror=()=>ya(0);v.src=u;v.volume=1;v.play().catch(e=>{if(e.name!='AbortError')ya(0)});
+ t=setInterval(()=>{if(sigue&&!sigue())return ya(0);if(v.paused){q=0;return}if(v.currentTime!=ul){ul=v.currentTime;q=0;if(!sigue)quieto=Date.now()}else if(++q>40)ya(0)},200)})}
+const cierreV=async(d,id)=>{d.classList.add('fin');felizT=1;mira(0,1,3);senalar('ges',3);suelta('cor',8,...pecho());const ok=await decir(id,FR[id]);felizT=0;return ok};
+// cuando la persona los pide: pasan de a cuatro y, si nadie toca, el robot invita a seguir las redes
+async function correV(d){let mal=0;tocV=0;const vivo=()=>$('vid')==d;while(tocV++<4&&mal<2){const ok=await pasaV(d,sigV());if(!vivo())return;if(!ok)mal++}toque();await cierreV(d,'rs2')}
+async function videos(){if($('vid'))return;window.anota&&anota('vid');await encender();toque();charla=0;paraTrucos();callar();const d=abreV(0);felizT=1;senalar('ges',2);await cierreV(d,'rs4')}
+// en la puerta: para la música, llama la atención, muestra uno y deja los códigos
+let nVp=0,ultVp=0;async function videoPuerta(){if(pregonando)return;pregonando=1;ultP=ultVp=Date.now();const sigue=()=>espera()&&pregonando;let d=null;
+ try{baileT=0;heroe(1);tv.classList.add('preg');tono([784,988,1318],.1);$('tit').style.fontSize='';$('tit').textContent='¡Mirá este video!';const id=nVp++%2?'rs5':'rs3';felizT=1;mira(0,0,3);brazos(0,'hol',2.4);if(!await decir(id,FR[id])||!sigue())return;felizT=0;
+  d=abreV(1);const ok=await pasaV(d,sigV(),sigue);if(!ok||!sigue())return;if(!await cierreV(d,'rs4')||!sigue())return;await esp(6000)
+ }finally{if(d)quitaV(d);pregonando=0;ultP=Date.now();if(espera()){limpiaP();brazos(0,0,0);felizT=0;$('tit').textContent=LEMA;$('sub').textContent=avisoDia();ponMus()}}}
+{const p0=pregon;let n=0;pregon=function(c){return!c&&CFG.vid&&++n%4==3&&Date.now()-ultVp>8*6e4&&hayV().length?videoPuerta():p0(c)};
+ const a0=window.alAtender;window.alAtender=()=>{quitaV();return a0()};const r0=reposo;reposo=function(){quitaV();return r0()};const c0=creador;creador=function(){if(!$('tapa'))quitaV();return c0()};const b0=window.atras;window.atras=()=>{if($('vid')&&!$('tapa')){quitaV();inicio(false)}else b0()}}
+document.addEventListener('visibilitychange',()=>{const v=$('pel');if(v&&document.hidden)v.pause();else if(v&&v.currentTime)v.play().catch(()=>0)});

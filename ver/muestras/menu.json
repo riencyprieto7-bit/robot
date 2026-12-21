@@ -1,0 +1,2 @@
+[{"id":"perfumes","orden":-2,"nombre":"Paradisse Perfum","rubro":"Asesor de perfumes y bolsos","corto":"Perfumería","resumen":"Pregunta gustos, recomienda, muestra precios y juega con quien pasa.","color":"#4A1F33","luz":"#F3C08A","ir":"muestras/perfumes/"},
+ {"id":"ventas","orden":-1,"nombre":"Unidad de ventas","rubro":"Equipos de trabajo","corto":"Equipo de ventas","resumen":"Arranca el día, hace pausas, repasa el manual, muestra cifras y celebra cada venta.","color":"#0B4A37","luz":"#FFB228","ir":"muestras/ventas/"}]
