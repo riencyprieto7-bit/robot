@@ -150,7 +150,7 @@ function cuadro(ms){requestAnimationFrame(cuadro);if(ms-ant<30)return;const dt=M
  b.globalCompositeOperation='source-over';b.clearRect(0,0,88,90);b.drawImage(G,0,0,88,90);
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='lighter';x.globalAlpha=1;x.drawImage(G,0,0,AN,1080);x.globalAlpha=.5;x.drawImage(B,0,0,AN,1080);
  x.globalCompositeOperation='source-over';rostro(x,1,1);particulas(dt);window.alCuadro&&alCuadro(t)}
-const cargar=Promise.all(Object.keys(R.cajas).map(n=>new Promise(r=>{const i=new Image();i.onload=()=>createImageBitmap(i).then(m=>{I[n]=m;r()},()=>{I[n]=i;r()});i.onerror=r;i.src=CAPAS+'/r/'+n+'.webp'}))).then(()=>requestAnimationFrame(cuadro));
+const cargar=Promise.all(Object.keys(R.cajas).map(n=>new Promise(r=>{const i=new Image();i.onload=()=>createImageBitmap(i).then(m=>{I[n]=m;r()},()=>{I[n]=i;r()});let k=0;i.onerror=()=>k++<5?setTimeout(()=>i.src=CAPAS+'/r/'+n+'.webp?'+k,300*k+Math.random()*400):r();i.src=CAPAS+'/r/'+n+'.webp'}))).then(()=>requestAnimationFrame(cuadro));
 // al abrir, todo aparece ya en su puesto: las transiciones se prenden cuando el robot está listo
 {const s=document.createElement('style');s.textContent='.sinmov,.sinmov *{transition:none!important}';document.head.append(s);const q=$('tv').classList,ya=()=>{q.remove('sinmov');q.add('listo')};q.add('sinmov');cargar.then(()=>setTimeout(ya,250));setTimeout(ya,8000)}
 // ---------- pantalla: se acomoda parada o acostada; dejando el dedo 2 s en el logo, gira ----------
