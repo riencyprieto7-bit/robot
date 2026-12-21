@@ -7,7 +7,7 @@
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 html,body{height:100%;overflow:hidden;background:var(--fo);color:var(--tx);font-family:Manrope,sans-serif;user-select:none;-webkit-user-select:none}
 body{display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:18px;padding:22px 30px 14px;flex:none}header h1{font:600 italic 46px/1 Fraunces;letter-spacing:-1px}header h1 em{font-style:normal;color:var(--ac)}
+header{display:flex;align-items:center;gap:18px;padding:22px 30px 14px;flex:none}header h1{white-space:nowrap;font:600 italic 46px/1 Fraunces;letter-spacing:-1px}header h1 em{font-style:normal;color:var(--ac)}
 #nom{margin-left:auto;font-weight:800;font-size:26px;background:var(--ca);padding:10px 22px;border-radius:40px}
 #cam{position:relative;flex:1;min-height:0;margin:0 30px;border-radius:34px;overflow:hidden;background:#0d0a18}
 #lienzo{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -31,23 +31,27 @@ body:not(.embebido) #lleva{display:none}body.embebido #sale{display:none}body.em
 .untipo #tabs{display:none}
 @media (orientation:landscape){body{display:grid;grid-template-columns:minmax(0,1fr) 540px;grid-template-rows:auto minmax(0,1fr)}header{grid-column:1/-1}header h1{font-size:40px}
  #cam{margin:0 0 26px 30px}footer{padding:0 30px 26px 26px;min-height:0;overflow:hidden}#piezas{flex-wrap:wrap;overflow:visible}#piezas button{width:calc(50% - 7px)}#acc{flex-wrap:wrap;margin-top:auto}#acc button{font-size:24px;padding:14px 24px}}
+#piezas img,#piezas s{width:100%;height:100%;object-fit:contain;display:block}#piezas s{background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(0,0,0,.18)),var(--k);-webkit-mask:var(--m) 50%/contain no-repeat;mask:var(--m) 50%/contain no-repeat}
+#cols{display:flex;gap:14px;align-items:center;min-height:52px}#cols:empty{display:none}#cols button{width:52px;height:52px;border-radius:50%;background:var(--k);border:4px solid var(--fo);box-shadow:0 0 0 2px rgba(127,127,127,.55)}#cols button.si{box-shadow:0 0 0 4px var(--ac)}#cols b{font-size:24px;margin-left:6px}
+#tip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-style:normal;font-weight:800;font-size:26px;white-space:nowrap;background:rgba(0,0,0,.6);color:#fff;padding:12px 24px;border-radius:40px;display:none}.claro #tabs button,.claro #acc button{border-color:rgba(34,18,28,.3)}.prendido.carga #tip,.prendido.lejos #tip{display:block}#nom:empty{display:none}#nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.claro header h1 em{color:inherit;background:linear-gradient(var(--ac),var(--ac)) 0 92%/100% 34% no-repeat}.t4 #tabs{flex-wrap:nowrap}.t4 #tabs button{font-size:24px;padding:13px 20px}
 /* celular (abierto suelto, sin robot): todo a la mano y la cámara mandando */
 @media (max-width:700px),(max-height:500px){body:not(.embebido){height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
- body:not(.embebido) header{padding:12px 16px 10px;gap:10px}body:not(.embebido) header h1{font-size:25px;letter-spacing:-.4px;white-space:nowrap}body:not(.embebido) #nom{font-size:14px;padding:7px 13px;white-space:nowrap}
+ body:not(.embebido) header{padding:12px 16px 10px;gap:10px}body:not(.embebido) header h1{font-size:25px;letter-spacing:-.4px;white-space:nowrap}body:not(.embebido) #nom{font-size:13px;padding:7px 13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
  body:not(.embebido) #cam{margin:0 12px;border-radius:22px}body:not(.embebido) #portada{gap:14px;padding:18px}body:not(.embebido) #portada svg{width:min(104px,22vh);height:min(104px,22vh);flex:none}body:not(.embebido) #portada p{font-size:16px;max-width:300px}body:not(.embebido) #ini{font-size:19px;padding:16px 30px;flex:none}
  body:not(.embebido) #guia{width:min(58%,40vh);border-width:3px}body:not(.embebido) #guia+b{font-size:17px;bottom:16px}body:not(.embebido) #aviso{left:14px;right:14px;top:14px;font-size:15px;padding:13px 16px;border-radius:14px}body:not(.embebido) #priv{left:10px;top:10px;font-size:10.5px;padding:5px 9px}
  body:not(.embebido) footer{padding:11px 12px 12px;gap:10px}body:not(.embebido) #tabs{gap:8px}body:not(.embebido) #tabs button{flex:1;font-size:16px;padding:10px 4px;border-width:2px}
  body:not(.embebido) #piezas{gap:8px;flex-wrap:nowrap;overflow-x:auto}body:not(.embebido) #piezas button{width:112px;border-radius:16px;padding:9px 10px;border-width:3px}body:not(.embebido) #piezas i{width:36px;height:36px;margin-bottom:3px}body:not(.embebido) #piezas b{font-size:14px}body:not(.embebido) #piezas span{font-size:12px}
+ body:not(.embebido) #cols{gap:10px;min-height:34px}body:not(.embebido) #cols button{width:34px;height:34px;border-width:3px}body:not(.embebido) #cols b{font-size:14px}body:not(.embebido) #tip{font-size:14px;padding:8px 14px;bottom:12px}
  body:not(.embebido) #acc{gap:8px;flex-wrap:nowrap;margin-top:0}body:not(.embebido) #acc button{flex:1;font-size:15px;padding:12px 6px;border-width:2px;white-space:nowrap}}
 @media (max-height:620px){body:not(.embebido) #portada svg{display:none}}
 @media (max-height:500px) and (orientation:landscape){body:not(.embebido){grid-template-columns:minmax(0,1fr) 340px}body:not(.embebido) #cam{margin:0 0 12px 12px}body:not(.embebido) #portada svg{display:none}body:not(.embebido) footer{justify-content:center}}
 </style></head>
 <body>
 <header><h1>Probátelo <em>en vivo</em></h1><span id=nom></span></header>
-<div id=cam><canvas id=lienzo></canvas><span id=priv>Demo · la imagen no se guarda ni sale de esta pantalla</span><div id=guia></div><b>Ponete de frente a la pantalla</b>
+<div id=cam><canvas id=lienzo></canvas><span id=priv>Demo · la imagen no se guarda ni sale de esta pantalla</span><div id=guia></div><b>Ponete de frente a la pantalla</b><em id=tip>Alejate un paso para verte completo</em>
  <div id=portada><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#FF6B57" stroke-width="4"/><path d="M28 48C28 30 38 22 50 22s22 8 22 26" fill="#FFF4EA"/><path d="M24 48h52c-6 9-46 9-52 0z" fill="#FF6B57"/><ellipse cx="50" cy="64" rx="13" ry="6" fill="#c2185b"/><circle cx="22" cy="62" r="5" fill="none" stroke="#e6b84e" stroke-width="3"/><circle cx="78" cy="62" r="5" fill="none" stroke="#e6b84e" stroke-width="3"/></svg>
- <p>Gorras, aretes y labial sobre tu cara, en vivo. La imagen no se guarda ni sale de esta pantalla.</p><button id=ini>Prender la cámara</button></div>
+ <p>Ropa, gorras, aretes y labial sobre vos, en vivo. La imagen no se guarda ni sale de esta pantalla.</p><button id=ini>Prender la cámara</button></div>
  <div id=aviso></div></div>
-<footer><div id=tabs></div><div id=piezas></div><div id=acc><button id=comp>Antes y después</button><button id=sale>Apagar la cámara</button><button id=lleva>Me lo llevo</button></div></footer>
-<script src="piezas.js"></script><script src="probar.js"></script>
+<footer><div id=tabs></div><div id=piezas></div><div id=cols></div><div id=acc><button id=comp>Antes y después</button><button id=sale>Apagar la cámara</button><button id=lleva>Me lo llevo</button></div></footer>
+<script src="piezas.js"></script><script src="ropa.js"></script><script src="vestir.js"></script><script src="probar.js"></script>
 </body></html>

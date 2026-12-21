@@ -1,12 +1,21 @@
 // Lo que se puede probar en vivo, gratis y sin internet. Productos y nombres de ejemplo, inventados.
-// tipo de gorra: beis (visera curva), plana (visera recta), pesc (pescador). Aretes: aro, gota, perla, largo.
+// Gorras: f = foto real en ropa/g-<f>.webp, c = color en que se tiñe (vacío: el de la foto). Aretes: aro, gota, perla, largo.
 window.PIEZAS={
+ // ropa: la foto real de la prenda, puesta sobre el cuerpo (vestir.js). cols: la misma prenda en otros colores
+ ropa:{t:'Ropa',L:[
+  {id:'salvia',n:'Blazer Salvia',s:'Dos botones'},
+  {id:'noche',n:'Blazer Noche',s:'Solapa de raso'},
+  {id:'camiseta',n:'Camiseta Básica',s:'Algodón, 5 colores',cols:[['Blanco',''],['Negro','#232226'],['Terracota','#b5553a'],['Azul','#2f4f86'],['Verde','#5d7255']]},
+  {id:'buzo',n:'Buzo Nube',s:'Con capucha, 4 colores',cols:[['Blanco',''],['Negro','#26252a'],['Lila','#b3a2cf'],['Mostaza','#d79a2b']]},
+  {id:'corazones',n:'Camisa Corazones',s:'Azul, manga tres cuartos'},
+  {id:'flores',n:'Camisa Jardín',s:'Flores, manga corta'}]},
  gorras:{t:'Gorras',L:[
-  {id:'negra',n:'Béisbol negra',s:'Visera curva',tipo:'beis',c:'#23252b',v:'#1a1c21'},
-  {id:'arena',n:'Béisbol arena',s:'Lona lavada',tipo:'beis',c:'#cbb38f',v:'#b39a73'},
-  {id:'verde',n:'Béisbol verde',s:'Visera curva',tipo:'beis',c:'#2f5b3c',v:'#244a30'},
-  {id:'roja',n:'Visera plana',s:'Roja con negro',tipo:'plana',c:'#c42a2f',v:'#1f2025'},
-  {id:'pescador',n:'Pescador crema',s:'Algodón suave',tipo:'pesc',c:'#ece2cc'}]},
+  {id:'negra',n:'Gorra negra',s:'Visera plana',f:'plana',c:'#25262b'},
+  {id:'arena',n:'Gorra arena',s:'Visera plana',f:'plana',c:'#cdb48e'},
+  {id:'verde',n:'Gorra verde',s:'Visera plana',f:'plana',c:'#2f5b3c'},
+  {id:'roja',n:'Gorra roja',s:'Visera plana',f:'plana',c:'#b3262b'},
+  {id:'pescador',n:'Pescador oliva',s:'Algodón suave',f:'pescador',c:''},
+  {id:'tejido',n:'Gorro tejido',s:'Con pompón',f:'tejido',c:''}]},
  aretes:{t:'Aretes',L:[
   {id:'onda',n:'Aretes Onda',s:'Dos aros de oro',tipo:'aro',m:'oro',doble:1},
   {id:'selva',n:'Aretes Selva',s:'Gota de esmeralda',tipo:'gota',m:'oro',g:'#169062'},
