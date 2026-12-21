@@ -1,5 +1,5 @@
 // Frases que dicen todas las demos, en «vos» o en «usted» según el negocio. Nada con fecha. {n} = nombre del negocio, {a} = cómo se llama la persona que atiende.
-globalThis.FRASES_COMUNES=(N)=>{const v=N.trato!='usted',p=(a,b)=>v?a:b,A=N.persona||'alguien del equipo';return{
+globalThis.FRASES_COMUNES=(N)=>{const v=N.trato!='usted',p=(a,b)=>v?a:b,A=N.persona||'alguien del equipo';const F={
  noentendi:p('Esa no te la entendí bien. ¿Me la decís otra vez, con otras palabras?','No le entendí bien. ¿Me lo dice otra vez, con otras palabras?'),
  noentendi2:p('Mirá, para no enredarte: tocá una de estas opciones, o pedí que venga una persona.','Para no enredarlo, toque una de estas opciones, o pida que venga una persona.'),
  bu1:p('No te alcancé a oír. Acercate un poquito, y decímelo otra vez.','No le alcancé a oír. Acérquese un poquito, y dígamelo otra vez.'),
@@ -36,7 +36,10 @@ globalThis.FRASES_COMUNES=(N)=>{const v=N.trato!='usted',p=(a,b)=>v?a:b,A=N.pers
   enviada:p('¡Listo! Tu solicitud ya llegó. Te confirman en un momento.','Listo. Su solicitud ya llegó. En un momento se la confirman.')}:{}),
  ...Object.fromEntries((N.hola||[]).map((h,i)=>['hola'+(i+1),h])),preguntas:p('Preguntame lo que querás, o tocá una opción.','Pregúnteme lo que quiera, o toque una opción.'),
  ...Object.fromEntries((N.temas||[]).filter(T=>T.v).map(T=>['t-'+T.id,T.v])),
- ...(N.menu?FRASES_PEDIDO(N):{}),...(N.cosas?FRASES_MUESTRA(N):{}),...(N.rastro?FRASES_RASTRO(N):{}),...(N.vivo?FRASES_VIVO(N):{}),...(N.cursos?FRASES_CURSO(N):{}),...N.frases}};
+ ...(N.menu?FRASES_PEDIDO(N):{}),...(N.cosas?FRASES_MUESTRA(N):{}),...(N.rastro?FRASES_RASTRO(N):{}),...(N.vivo?FRASES_VIVO(N):{}),...(N.cursos?FRASES_CURSO(N):{}),...N.frases};for(const[k,t]of Object.entries(F))if(String(t).includes(N.nombre))F[k+'_']=SIN_NOMBRE(t,N.nombre);return F};
+// Cuando un cliente ve el robot con el nombre de SU negocio (demo.html?negocio=…), la voz dice la misma frase sin nombre: esas van grabadas aparte, con «_» al final
+globalThis.SIN_NOMBRE=(t,n)=>t.split(' en '+n).join(' aquí').split(' a '+n).join('').split(n+' ').join('').split(n).join('');
+globalThis.PON_NOMBRE=(N,x)=>{const v=N.nombre,n=String(x||'').replace(/[^\p{L}\p{N} .,’'+!-]/gu,'').replace(/\s+/g,' ').trim().slice(0,26);if(!n)return;const vi=new WeakSet,an=o=>{if(!o||typeof o!='object'||vi.has(o))return;vi.add(o);for(const k of Object.keys(o))if(typeof o[k]=='string')o[k]=o[k].split(v).join(n);else an(o[k])};an(N);if(globalThis.VOCES)for(const k of Object.keys(VOCES))if(k.endsWith('_'))VOCES[k.slice(0,-1)]=VOCES[k];return n};
 // lo que se dice al tomar un pedido: plato con cantidad, totales en miles y turnos. Cada frase se graba entera, por eso suena natural
 globalThis.FRASES_PEDIDO=N=>{const o={},M=s=>s[0].toUpperCase()+s.slice(1);
  for(const p of N.menu){for(let n=1;n<7;n++)o[`p-${p.id}-${n}`]=M(letras(n,p.f))+' '+(n>1?p.pl:p.un||p.n).toLowerCase()+'.';o['d-'+p.id]=p.v||p.d;o['pr-'+p.id]=`${M(p.art)} ${(p.un||p.n).toLowerCase()} ${p.art=='los'||p.art=='las'?'valen':'vale'} ${letras(p.p/1e3)} mil pesos.`}

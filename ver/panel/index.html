@@ -21,8 +21,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:12px 0 0;bord
 <div id=avance></div>
 <main><section id=nuevo><h2><span>Nuevo</span><b>0</b></h2><div class=cu></div></section><section id=proceso><h2><span>En preparación</span><b>0</b></h2><div class=cu></div></section><section id=listo><h2><span>Listo</span><b>0</b></h2><div class=cu></div></section></main>
 <footer><span>Buzón de práctica: todo queda en este navegador y se borra solo a los 7 días.</span><span id=hechos></span><button id=borra>Borrar todo y empezar de cero</button></footer>
-<script src="../puente.js?v=mxwvhgmg"></script><link rel=stylesheet href="../puente.css"><script src="../llave-panel.js"></script><script type=module>
-const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),plata=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.'),NEG=await(await fetch('../negocios.json?v=mxwvhgmg')).json();
+<script src="../puente.js?v=mxww0h2z"></script><link rel=stylesheet href="../puente.css"><script src="../llave-panel.js"></script><script type=module>
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),plata=n=>'$'+String(n).replace(/\B(?=(\d{3})+$)/g,'.'),NEG=await(await fetch('../negocios.json?v=mxww0h2z')).json();{const z=sessionStorage.getItem('negocio'),q=NEG.find(n=>n.id==sessionStorage.getItem('probo'));if(z&&q)q.nombre=q.corto=z}
 let L=[],neg=new URLSearchParams(location.search).get('n')||'',vistos=null,dif=0,ac=null,quieto=0;
 const pide=async o=>{const r=await fetch('/recibe/',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({k:window.LLAVE,...o})});if(!r.ok)throw Error(r.status);return r.json()};
 const nom=id=>NEG.find(n=>n.id==id)?.nombre||id,resto=()=>neg?!!NEG.find(n=>n.id==neg)?.pedidos:L.some(p=>p.items.length);

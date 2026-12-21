@@ -7,3 +7,4 @@ h1{font-weight:900;font-stretch:125%;letter-spacing:-4px;font-size:68px;line-hei
 #ej{font-weight:700}.ops button{border-radius:90px;padding-left:50px}.ops b{font-stretch:112%;letter-spacing:-1px}.ops .todo{background:var(--acento)}
 /* cada montura en su lente; el precio a la vista */
 #tar .fo{border-radius:70px;border:9px solid #0B0B0B}#tar b{font-stretch:118%;font-weight:900}#tar em{font-stretch:105%;font-weight:900}#fic .fo{border-radius:130px;border:14px solid #0B0B0B}#pre b{font-stretch:115%;font-weight:900;font-size:78px}.alto #pre b{font-size:96px}#vit img{border-radius:120px;border:14px solid #0B0B0B}.tec button{border-radius:30px}#chips .s{background:#0B0B0B;color:#DDF02A}#turno b{font-stretch:120%}#urg b{color:#B3120A;font-stretch:90%}
+[data-propio] .logo{background:#DDF02B;border-radius:14px;padding:4px 14px 4px 0;position:relative;z-index:2}
