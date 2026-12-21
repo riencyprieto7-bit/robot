@@ -1,0 +1,9 @@
+/* Tarumá: hoja de cuaderno rayada, tinta azul, margen rojo coral y resaltador amarillo */
+:root{--fondo:#F7F2E3;--tinta:#13267E;--carta:#1B3FD0;--cartaT:#FFFFFF;--acento:#D63A22;--acentoT:#FFFFFF;--mic:#13267E;--micT:#FFE14A;--foco:#D63A22;--verde:#0C7A4D;--ti:Manrope;--tx:Manrope;--radio:22px;--resalta:#FFE14A}
+#fondo i:nth-child(1){inset:0;background:repeating-linear-gradient(180deg,transparent 0 57px,#CAD8F4 57px 60px)}#fondo i:nth-child(2){left:44px;top:0;bottom:0;width:4px;background:#F0907F}#fondo i:nth-child(3){left:70px;top:210px;width:760px;height:720px;border-radius:48% 52% 46% 54%/54% 46% 54% 46%;background:#FFE14A;transition:all var(--mov)}
+.cata:not(.alto) #fondo i:nth-child(3){left:70px;top:480px;width:500px;height:500px}.alto #fondo i:nth-child(3){left:130px;top:110px;width:820px;height:720px}.alto.heroe #fondo i:nth-child(3){top:230px;left:70px;width:940px;height:1020px}.alto.cata #fondo i:nth-child(3){left:60px;top:130px;width:420px;height:400px}
+h1{font-weight:800;letter-spacing:-2.2px;font-size:78px;line-height:1.08;width:fit-content;max-width:100%}.alto h1{font-size:92px}.alto.heroe h1{font-size:112px}.logo b{font-weight:800;letter-spacing:-1.5px;font-size:50px}.logo svg{fill:#D63A22}
+/* títulos resaltados con marcador */
+h1{text-decoration:underline;text-decoration-color:var(--resalta);text-decoration-thickness:.36em;text-underline-offset:-.2em;text-decoration-skip-ink:none}
+.ops b{letter-spacing:-.8px}#cajita{font-weight:800}
+[data-p=cita] #pasos{display:none}#tv[data-p=urgencia] #sub{visibility:hidden}

@@ -1,5 +1,5 @@
 // Cerebro de las demos: pantallas, oído y conversación. Todo lo propio de cada negocio viene en NEG (negocios/<id>.js).
-const N=window.NEG,FR=FRASES_COMUNES(N),VOS=N.trato!='usted',tv=$('tv'),vu=(a,b)=>VOS?a:b;onresize=()=>encaja(0,1);onresize();
+const N=window.NEG;N.saludos=N.saludos||(N.hola||[1]).length;const FR=FRASES_COMUNES(N),VOS=N.trato!='usted',tv=$('tv'),vu=(a,b)=>VOS?a:b;onresize=()=>encaja(0,1);onresize();
 let quieto=0,sigo=0,charla=0,ult='',nNo=0,OPS=[],pantalla='';
 const toque=()=>{quieto=Date.now();sigo=0},esc0=()=>$('tapa');
 const di=(id,g,op)=>{ult=id;const h=decir(id,FR[id]||id,op);if(g)senalar(g,1.8);(N.gestos&&N.gestos[id]||[]).forEach(a=>actua(a));return h};
@@ -40,6 +40,7 @@ const DIALECTO=[[/\b(oiga|oye|ole|mire|mira|ve|vea|ey|hey|hola robot|robot|parce
 const traduce=s=>{let t=norma(s);for(const[a,b]of DIALECTO)t=t.replace(a,b);return t.replace(/\s+/g,' ').trim()};
 function entiende(s){toque();const t=traduce(s),t0=norma(s);if(!t0)return;
  if(N.urgencia&&N.urgencia.r.test(t0))return N.urgencia.hacer();
+ if(N.primero&&N.primero(t,t0,s)){nNo=0;return}
  if(hay(t0,'(hablar|comunicar|pasame|paseme|comuniqueme|comunicame).*(persona|humano|alguien|asesor|encargad|gerente|administrador)|(ayuda de|que venga|llam\\w+ a|necesito a|busco a|venga) (alguien|una? (persona|asesor|mesero|mesera|vendedor)|el (asesor|administrador|gerente))|una persona real|un humano|persona de carne')&&!N.personaPropia)return persona();
  if(t=='repite'||hay(t,'repit|que dijiste|que dijo|otra vez lo mismo|no te oi|no le oi')&&ult&&t.split(' ').length<6)return di(ult,'ges');
  if(entera(t,'volver|atras|regresar|inicio|menu principal|empezar de nuevo|volver a empezar')&&t.split(' ').length<5&&!(N.atras&&N.atras(t)))return inicio(false);
