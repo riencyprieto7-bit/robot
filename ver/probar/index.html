@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel=icon href="data:,"><title>Probador en vivo · RP ADS</title>
 <style>
 @font-face{font-family:Manrope;src:url(../comun/fuentes/manrope.ttf);font-weight:200 800}@font-face{font-family:Fraunces;src:url(../comun/fuentes/fraunces.ttf);font-weight:100 900}
@@ -31,6 +31,16 @@ body:not(.embebido) #lleva{display:none}body.embebido #sale{display:none}body.em
 .untipo #tabs{display:none}
 @media (orientation:landscape){body{display:grid;grid-template-columns:minmax(0,1fr) 540px;grid-template-rows:auto minmax(0,1fr)}header{grid-column:1/-1}header h1{font-size:40px}
  #cam{margin:0 0 26px 30px}footer{padding:0 30px 26px 26px;min-height:0;overflow:hidden}#piezas{flex-wrap:wrap;overflow:visible}#piezas button{width:calc(50% - 7px)}#acc{flex-wrap:wrap;margin-top:auto}#acc button{font-size:24px;padding:14px 24px}}
+/* celular (abierto suelto, sin robot): todo a la mano y la cámara mandando */
+@media (max-width:700px),(max-height:500px){body:not(.embebido){height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ body:not(.embebido) header{padding:12px 16px 10px;gap:10px}body:not(.embebido) header h1{font-size:25px;letter-spacing:-.4px;white-space:nowrap}body:not(.embebido) #nom{font-size:14px;padding:7px 13px;white-space:nowrap}
+ body:not(.embebido) #cam{margin:0 12px;border-radius:22px}body:not(.embebido) #portada{gap:14px;padding:18px}body:not(.embebido) #portada svg{width:min(104px,22vh);height:min(104px,22vh);flex:none}body:not(.embebido) #portada p{font-size:16px;max-width:300px}body:not(.embebido) #ini{font-size:19px;padding:16px 30px;flex:none}
+ body:not(.embebido) #guia{width:min(58%,40vh);border-width:3px}body:not(.embebido) #guia+b{font-size:17px;bottom:16px}body:not(.embebido) #aviso{left:14px;right:14px;top:14px;font-size:15px;padding:13px 16px;border-radius:14px}body:not(.embebido) #priv{left:10px;top:10px;font-size:10.5px;padding:5px 9px}
+ body:not(.embebido) footer{padding:11px 12px 12px;gap:10px}body:not(.embebido) #tabs{gap:8px}body:not(.embebido) #tabs button{flex:1;font-size:16px;padding:10px 4px;border-width:2px}
+ body:not(.embebido) #piezas{gap:8px;flex-wrap:nowrap;overflow-x:auto}body:not(.embebido) #piezas button{width:112px;border-radius:16px;padding:9px 10px;border-width:3px}body:not(.embebido) #piezas i{width:36px;height:36px;margin-bottom:3px}body:not(.embebido) #piezas b{font-size:14px}body:not(.embebido) #piezas span{font-size:12px}
+ body:not(.embebido) #acc{gap:8px;flex-wrap:nowrap;margin-top:0}body:not(.embebido) #acc button{flex:1;font-size:15px;padding:12px 6px;border-width:2px;white-space:nowrap}}
+@media (max-height:620px){body:not(.embebido) #portada svg{display:none}}
+@media (max-height:500px) and (orientation:landscape){body:not(.embebido){grid-template-columns:minmax(0,1fr) 340px}body:not(.embebido) #cam{margin:0 0 12px 12px}body:not(.embebido) #portada svg{display:none}body:not(.embebido) footer{justify-content:center}}
 </style></head>
 <body>
 <header><h1>Probátelo <em>en vivo</em></h1><span id=nom></span></header>
