@@ -1,0 +1,11 @@
+/* Samanea: señalización de clínica; números de piso enormes, franja verde que guía y amarillo de aviso */
+:root{--fondo:#EDF3EF;--tinta:#06271D;--carta:#007A55;--cartaT:#FFFFFF;--acento:#FFD23F;--acentoT:#06271D;--mic:#06271D;--micT:#FFFFFF;--foco:#007A55;--verde:#007A55;--ti:Archivo;--tx:Archivo;--radio:6px}
+h1{font-weight:800;font-stretch:88%;letter-spacing:-2px}.logo{font-weight:800;font-stretch:92%;letter-spacing:-1px}.logo svg{fill:#007A55}
+/* la línea verde que se sigue por el pasillo */
+#fondo i:nth-child(1){left:0;top:0;width:760px;height:100%;background:#007A55;transition:all var(--mov)}#fondo i:nth-child(2){left:0;top:760px;width:760px;height:44px;background:#FFD23F;transition:all var(--mov)}#fondo i:nth-child(3){display:none}
+.cata:not(.alto) #fondo i:nth-child(1),.cata:not(.alto) #fondo i:nth-child(2){width:570px}.alto #fondo i:nth-child(1){width:100%;height:840px}.alto #fondo i:nth-child(2){width:100%;top:796px}.alto.heroe #fondo i:nth-child(1){height:1350px}.alto.heroe #fondo i:nth-child(2){top:1306px}.alto.cata #fondo i:nth-child(1){height:550px}.alto.cata #fondo i:nth-child(2){top:522px;height:28px}
+.alto header{color:#fff}.alto .logo svg{fill:#fff}
+.ops button{border-radius:6px}.ops b{font-stretch:90%;font-weight:800}.g,.o,#mic,#esc,#tx,#tapa b,header button,#fm>button:last-child{border-radius:10px!important}#sub{font-stretch:96%}
+/* directorio: piso grande sobre la foto */
+#tar i{position:absolute;left:0;top:0;background:#FFD23F;color:#06271D;font:900 40px/1 Archivo;font-stretch:80%;padding:12px 18px}.alto #tar i{font-size:52px}#tar b{font-stretch:88%}#inf>i{font-stretch:75%;font-size:190px;letter-spacing:-6px;color:#007A55}.alto #inf>i{font-size:230px}#inf dl{border-top:10px solid #FFD23F;padding-top:16px}#inf dl dd{display:none}#inf dl dt{font-size:40px;font-weight:800;opacity:1;font-stretch:88%}
+#turno b{font-size:300px;font-stretch:72%;color:#007A55;letter-spacing:-10px}.alto #turno b{font-size:400px}#turno span{margin-top:16px}#aviso{border-radius:10px}#aviso b{font-stretch:75%}#vit img{border-radius:6px}#urg b{color:#C4161C;font-stretch:75%}.tec button{background:#fff;border-radius:8px;box-shadow:inset 0 0 0 3px #007A55;color:#06271D}#va li{font-size:34px}

@@ -1,0 +1,11 @@
+/* Zumbelé: tomate, mango y verde plátano; letra de aviso de plaza y la comanda de papel */
+:root{--fondo:#E8412A;--tinta:#FFF6E3;--carta:#FFF1D2;--cartaT:#3A140B;--acento:#FFC02E;--acentoT:#3A140B;--mic:#14603A;--micT:#FFF6E3;--foco:#FFF6E3;--verde:#14603A;--ti:Fraunces;--radio:30px}
+h1{letter-spacing:-2px;font-weight:900}.logo{font-weight:900;letter-spacing:-1px}
+/* el sol de mango detrás del robot y la franja verde del piso */
+#fondo i:nth-child(1){width:940px;height:940px;border-radius:50%;background:#FFB01F;left:-90px;top:170px;transition:all var(--mov)}#fondo i:nth-child(2){left:0;right:0;bottom:0;height:0;background:#14603A}#fondo i:nth-child(3){display:none}
+.alto #fondo i:nth-child(1){width:1000px;height:1000px;left:40px;top:-150px}.alto.heroe #fondo i:nth-child(1){width:1300px;height:1300px;left:-110px;top:-30px}.alto.cata #fondo i:nth-child(1){width:620px;height:620px;left:-100px;top:-40px}.cata:not(.alto) #fondo i:nth-child(1){width:760px;height:760px;left:-150px;top:330px}
+header{color:#FFF6E3}#ej{background:#FFF1D2;color:#3A140B;opacity:1;border-radius:30px;padding:8px 20px;font-size:18px;max-width:none;white-space:nowrap}.alto:not(.cata) header,.alto header{color:#3A140B}.alto header button{background:#FFF1D2;border-color:#FFF1D2}
+.ops .todo b{font:900 60px Fraunces}.alto .ops .todo b{font-size:76px}.ops .todo{min-height:170px}.alto .ops .todo{min-height:220px}
+.pl b{font-family:Fraunces;font-weight:800;letter-spacing:-.4px}.pl em,#uno em{font-style:normal}
+#turno b{color:#FFC02E;letter-spacing:-8px}#vit img{border-radius:34px;box-shadow:0 26px 50px rgba(70,10,0,.45)}
+#mic{box-shadow:0 10px 0 #0B3F25}#mic.oye{box-shadow:none}

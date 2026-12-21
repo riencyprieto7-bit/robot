@@ -1,0 +1,12 @@
+/* Zancada: lima eléctrica, violeta y rosado; letra condensada en itálica y franjas diagonales de velocidad */
+:root{--fondo:#C6F432;--tinta:#1F0E45;--carta:#1F0E45;--cartaT:#F4FFD9;--acento:#FF3D7F;--acentoT:#FFFFFF;--mic:#1F0E45;--micT:#C6F432;--foco:#FF3D7F;--verde:#0B7A53;--ti:Archivo;--tx:Archivo;--radio:14px}
+h1{font-weight:900;font-stretch:64%;font-style:italic;text-transform:uppercase;letter-spacing:-1px;font-size:100px;line-height:.9;transform:skewX(-6deg);transform-origin:0 100%}.alto h1{font-size:122px}.alto.heroe h1{font-size:142px}.logo{font-weight:900;font-stretch:66%;font-style:italic;text-transform:uppercase;font-size:58px}.logo svg{fill:#FF3D7F}
+/* franjas de velocidad detrás del robot */
+#fondo i:nth-child(1){left:-200px;top:-100px;width:1100px;height:1300px;background:repeating-linear-gradient(115deg,#1F0E45 0 90px,transparent 90px 150px,#FF3D7F 150px 175px,transparent 175px 300px);clip-path:polygon(18% 0,100% 0,72% 100%,0 100%);transition:all var(--mov)}#fondo i:nth-child(2),#fondo i:nth-child(3){display:none}
+.cata:not(.alto) #fondo i:nth-child(1){left:-560px;top:120px}.alto #fondo i:nth-child(1){left:-100px;top:-120px;width:1300px;height:1080px}.alto.heroe #fondo i:nth-child(1){height:1500px}.alto.cata #fondo i:nth-child(1){height:640px;width:800px;left:-200px}
+.ops button{border-radius:14px;transform:skewX(-4deg)}.ops button>*{transform:skewX(4deg)}.ops b{font-weight:900;font-stretch:70%;font-style:italic;text-transform:uppercase;font-size:44px}.alto .ops b{font-size:52px}.ops.n7 b,.ops.n8 b,.ops.n9 b{font-size:34px}
+#tar .fo{border-radius:12px}#tar b{font-weight:900;font-stretch:72%;font-style:italic;text-transform:uppercase}#fic .fo,#vit img{border-radius:12px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}#inf em,#pre b,#tar em{color:#FF3D7F}
+#turno b{color:#1F0E45;font-stretch:64%;font-style:italic}#aviso b{font-stretch:66%;font-style:italic}.tec button{border-radius:10px}#urg b{color:#B3121B;font-stretch:66%}
+/* las franjas solo detrás del robot, nunca debajo de los títulos */
+#fondo i:nth-child(1){width:900px;clip-path:polygon(22% 0,100% 0,70% 100%,0 100%)}.alto #fondo i:nth-child(1){top:120px;left:-60px;width:1200px;height:720px;clip-path:polygon(10% 0,100% 0,88% 100%,0 100%)}.alto.heroe #fondo i:nth-child(1){height:1060px}.alto.cata #fondo i:nth-child(1){top:110px;height:480px;width:620px}.cata:not(.alto) #fondo i:nth-child(1){width:700px}
+.alto.heroe h1{font-size:112px}

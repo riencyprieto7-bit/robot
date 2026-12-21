@@ -1,0 +1,18 @@
+/* Lo que la app agrega encima de las demos */
+@font-face{font-family:Archivo;src:url(comun/fuentes/archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+#irmenu{white-space:nowrap;margin-left:auto;position:relative;z-index:6}#irmenu+#ini{margin-left:14px;flex:none}#irmenu{flex:none}#tv .logo{flex:none}#tv #ej{margin-right:14px;white-space:normal;min-width:0}
+.volver{display:block;margin:16px 26px 0;padding:14px 24px;border-radius:10px;background:#FF3B30;color:#160302;font:800 18px Archivo,sans-serif;border:0;cursor:pointer}
+.velo{position:fixed;left:0;top:0;container-type:size;z-index:99;background:rgba(5,6,9,.82);display:grid;place-items:center;padding:20px;overflow:auto}
+.hoja{width:min(520px,100%);background:#F4F1E8;color:#15161B;border-radius:14px;padding:26px;font:500 18px/1.35 Archivo,sans-serif;outline:0;-webkit-user-select:none;user-select:none}
+.hoja h2{font:900 30px/1.05 Archivo;font-stretch:112%;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}.hoja p{margin:0 0 14px}.hoja button{font:800 19px/1.15 Archivo;border:0;cursor:pointer;border-radius:10px;color:inherit;text-align:center}
+.hb,.hx{display:block;width:100%;padding:17px 18px;margin-top:10px}.hoja .hb{background:#15161B;color:#fff}.hoja .hs{background:#E2DDCD;color:#15161B}.hoja .hx{background:none;text-decoration:underline;text-underline-offset:4px}.hoja button:focus-visible{outline:4px solid #FF3B30;outline-offset:2px}
+.hq{display:flex;gap:20px;align-items:center;margin-bottom:8px}.hc{background:#fff;padding:14px;border-radius:10px;width:220px;height:220px;flex:none}.hc svg{width:100%;height:100%;display:block}@container(max-width:480px){.hq{flex-direction:column;align-items:flex-start}}
+.hv{display:flex;gap:8px;margin-bottom:14px}.hv i{flex:1;height:58px;border-bottom:5px solid #15161B;font:900 38px/54px Archivo;text-align:center}.hm.mal{color:#B3170E;font-weight:800}
+.ht{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hoja .ht button{background:#E2DDCD;height:62px;font-size:26px}.hoja .ht button:active{background:#FF3B30}.hoja .ht button:nth-child(10){font-size:17px;order:2}.ht button:nth-child(11){order:1;grid-column:2}
+@container(max-height:560px){.hoja{padding:16px 22px}.hoja .ht button{height:44px}.hv i{height:44px;line-height:42px;font-size:30px}.hx{padding:10px}.hoja h2{font-size:24px;margin-bottom:4px}.hoja p{margin-bottom:6px}.hc{width:170px;height:170px}.hb{padding:12px 16px}}
+/* en 9:16 justo, el título de dos líneas del taller empujaba los botones sobre «Hablame» */
+[data-neg=taller] #tv.alto:not(.largo) .ops.n5{gap:14px}[data-neg=taller] #tv.alto:not(.largo) .ops.n5 button{min-height:130px;padding-top:12px;padding-bottom:12px}[data-neg=taller] #tv.alto:not(.largo) .ops.n5 b{font-size:47px}
+/* parada: las ondas de la peluquería terminan antes del título, y el aro de la óptica no cruza el letrero de demo */
+[data-neg=peluqueria] #tv.alto:not(.heroe):not(.cata):not(.espera) #fondo{bottom:auto;height:866px;overflow:hidden}[data-neg=optica] #tv.alto #ej{background:var(--fondo);opacity:1;padding:4px 8px;border-radius:8px}
+.hoja .hn{border-top:2px solid #D3CCB8;padding-top:12px;margin:4px 0}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%}
