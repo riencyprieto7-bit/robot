@@ -15,7 +15,7 @@ const elige=()=>{const c=cosaDe(pz);cierra(false);if(mas<2&&c&&N.cosas.find(x=>x
 for(const c of N.cosas||[])if(CO[c.id])(c.otros=c.otros||[]).unshift([V.boton||vu('Probármelo en vivo','Probármelo en vivo'),()=>abre(CO[c.id],c.id)]);
 window.VIVO={abierto:()=>!!caja,pieza:()=>pz,abre,cierra};
 addEventListener('message',e=>{if(e.origin!==location.origin||!caja||e.source!==fr?.contentWindow||!e.data||typeof e.data!='object')return;const d=e.data;
- if(d.vivo=='prueba'){pz=d.t+'/'+d.id;const L=Array.isArray(d.nombres)?d.nombres:[];mas=L.length;nom=(L.length?L.join(' + '):String(d.n||'')).slice(0,110)}else if(d.vivo=='elige'){toque();elige()}else if(d.vivo=='cierra'){toque();cierra()}});
+ if(d.vivo=='prueba'){pz=d.t+'/'+d.id;const L=Array.isArray(d.nombres)?d.nombres:[];mas=L.length;nom=(L.length?L.join(' + '):String(d.n||'')).slice(0,110)}else if(d.vivo=='gesto')toque();else if(d.vivo=='foto')di('vivo-foto','exd');else if(d.vivo=='looks')di('vivo-looks','exd');else if(d.vivo=='sinfotos')di('vivo-sinfotos','exd');else if(d.vivo=='elige'){toque();elige()}else if(d.vivo=='cierra'){toque();cierra()}});
 // la voz lo abre desde cualquier pantalla
 const ABRE='prob\\w* (?:en vivo|con la camara|en la pantalla)|en vivo|espejo|probarmel\\w*|pruebesel\\w*|probatel\\w*'+(V.k?'|'+V.k:'');
 const busca=t=>{const P=window.PIEZAS||{};for(const k of TS){const it=(P[k]?.L||[]).find(x=>new RegExp('\\b'+x.id+'\\b').test(t));if(it)return k+'/'+it.id}};
@@ -28,6 +28,9 @@ N.oye.unshift(t=>{if(!caja)return false;const P=window.PIEZAS||{},[tp]=pz.split(
  {const q=/\b(quita\w*|sin|sacame)\b/.test(t)&&TIPO.find(([k,r])=>TS.includes(k)&&hayT(r,t));if(q&&TS.length>1){manda({quita:q[0]});di('vivo-pon','exd');return true}}
  if(de?.cols&&!TIPO.some(([k,r])=>k!=tp&&TS.includes(k)&&hayT(r,t))){const c=!(MUESTRA.cual?.(t)||[]).some(i=>CO[i]&&CO[i]!=pz)&&tono(de)||(/\b(otro color|cambia\w* (?:el |de )?color)\b/.test(t)?de.cols[(++nc)%de.cols.length]:0);if(c){manda({color:c[0]});di('vivo-pon','exd');return true}}
  if(/\b(cerra\w*|cierr\w*|salir|sal(i|ga)|quita\w*|ya no|volver|atras|listo gracias)\b/.test(t)){manda({cerrar:1});cierra();return true}
+ if(/\b(compar\w* (?:los |mis |las )?(?:looks?|fotos?|pintas?)|(?:ver|mostrame|mira\w*) (?:los |mis |las )(?:looks|fotos|pintas)|cual me queda mejor)\b/.test(t)){manda({looks:1});return true}
+ if(/\b(foto|selfi\w*|retrato)\b/.test(t)){manda({foto:1});return true}
+ if(/\b(espejo)\b/.test(t)){manda({espejo:1});return true}
  if(/\b(compar\w*|antes y despues|lado a lado|sin nada)\b/.test(t)){manda({comparar:1});di('vivo-compara','exd');return true}
  if(/\b(me (lo|la|los|las) llevo|(lo|la|los|las) quiero|me gusta\w*|me quedo con|ese es|esa es|este es|esta es)\b/.test(t)){elige();return true}
  for(const[k,r]of TIPO){const G=P[k];if(!G||!TS.includes(k))continue;const it=(k==tp||TIPO.every(([z,q])=>z==k||!TS.includes(z)||!hayT(q,t)))&&G.L.find(x=>hayT(x.id,t));const cu=!it&&k=='ropa'&&MUESTRA.cual?MUESTRA.cual(t).map(i=>CO[i]).find(x=>x?.startsWith('ropa/')):'';if(cu){const c=tono(G.L.find(x=>'ropa/'+x.id==cu));abre(cu);if(c)manda({color:c[0]});return true}if(it||hayT(r,t)&&k!=tp){const c=tono(it);abre(k+'/'+(it?it.id:G.L[0].id));if(c)manda({color:c[0]});return true}}
