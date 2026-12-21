@@ -22,6 +22,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:cal
 <div id=vit></div><div id=pie><button class=o id=cmp>Comparar cuatro</button><button class=g id=gus>Me gusta esta</button></div></div>
 <script src=monturas.js></script><script src=probador.js></script><script>
 // Dentro del robot va en un <iframe allow="camera">: recibe {montura:'luna'}, {comparar:1}, {prender:1} o {cerrar:1}; avisa {probador:'prueba'|'elige'|'cierra',id}
+let cola=[];const espera=e=>cola.push(e);addEventListener('message',espera);  // lo que mande el robot antes de que esto cargue se guarda y se cumple al final
 const $=i=>document.getElementById(i),Q=new URLSearchParams(location.search),PRE={luna:180000,nocturna:160000,cristal:170000,gata:210000,carey:190000,aviador:220000,fuego:200000,ruta:150000},ROBOT=Q.get('robot');
 const dice=(q,id)=>{if(parent!=window)parent.postMessage({probador:q,id},ROBOT||'*')},pesos=v=>'$ '+v.toLocaleString('es-CO'),M=Object.fromEntries(MONTURAS.map(m=>[m.id,m]));let P,act=M[Q.get('m')]?Q.get('m'):'nocturna',ult=[act],visto=0,dentro=0,reloj=0;
 const mide=()=>{const r=$('marco').getBoundingClientRect(),k=Math.min(devicePixelRatio||1,1100/r.height);$('cv').width=Math.round(r.width*k);$('cv').height=Math.round(r.height*k)};
@@ -34,6 +35,6 @@ function compara(){if(!P.datos()){$('av').textContent='Ponete frente a la pantal
 (async()=>{const px=Math.max(1,$('cv').width);const ojo=Q.get('motor')=='mac'?PROBADOR.enMac():PROBADOR.enWeb('mp/');P=await PROBADOR.crear($('cv'),{detecta:ojo,get baja(){return Math.max(1,$('cv').width/400)},alto:.42,enfoque:+Q.get('z')||1,alError:()=>{$('av').textContent='Un momento…'}});
  const g=P.retrato(act,900,400);$('pc').getContext('2d').drawImage(g,0,0);$('vit').append(...MONTURAS.map(m=>{const b=document.createElement('button');b.dataset.id=m.id;b.append(P.retrato(m.id,440,230),m.n);b.onclick=()=>elige(m.id);return b}));
  ojo.prepara&&ojo.prepara().catch(e=>{$('nota').textContent='No pude cargar el motor de la cara: '+e.message});mide();$('ini').onclick=prende;$('fin').onclick=cierra;$('cmp').onclick=()=>$('cuatro').hidden?compara():elige(act);$('gus').onclick=()=>{dice('elige',act);$('tit').textContent='La '+M[act].n+' es la tuya';$('sub').textContent='Pedila en el mostrador para verla de cerca.'};onresize=mide;
- addEventListener('message',e=>{if(e.source!=parent||!e.data||!['https://robot.rpads.app','http://127.0.0.1:8770',location.origin].includes(e.origin))return;const d=e.data;if(d.prender)prende();if(M[d.montura])elige(d.montura);if(d.comparar)compara();if(d.cerrar)cierra()});
+ const llega=e=>{if(e.source!=parent||!e.data||!['https://robot.rpads.app','http://127.0.0.1:8770',location.origin].includes(e.origin))return;const d=e.data;if(d.prender)prende();if(M[d.montura])elige(d.montura);if(d.comparar)compara();if(d.cerrar)cierra()};removeEventListener('message',espera);addEventListener('message',llega);cola.forEach(llega);
  window.PB=P;document.documentElement.dataset.listo=1})().catch(e=>{$('nota').textContent='No pude abrir el probador: '+e.message});
 </script>
