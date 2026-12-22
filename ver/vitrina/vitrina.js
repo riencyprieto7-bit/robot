@@ -20,13 +20,13 @@ const enlaza=()=>{const v=R[sessionStorage.getItem('probo')];for(const a of T){c
 const R=Object.fromEntries(ROBOTS.map(r=>[r.id,r]));
 const escena=(r,x='')=>`<div class="esc ${x}" style="--c:${r.color};--l:${r.luz.toUpperCase()==r.color.toUpperCase()?'#fff':r.luz};--t:${tx(r.color)}"><div class=en>${r.emblema?`<svg viewBox="-50 -50 100 100" aria-hidden=true><path fill-rule=evenodd d="${r.emblema}"/></svg>`:''}<span>${E(de(r))}</span></div><p class=ha>${E(saluda(r))}</p><div class=so></div><img src="${r.foto}" alt=""><div class=to>Tocá y háblele</div></div>`.replace('Tocá y háblele','Toque y háblele');
 const teja=r=>`<button class=d data-n="${r.id}" style="--c:${r.color};--l:${r.luz.toUpperCase()==r.color.toUpperCase()?'#fff':r.luz};--t:${tx(r.color)}"><div><img src="${r.cara}" alt="" width=300 height=300></div><b>${r.corto}</b></button>`;
-$('l').innerHTML=ROBOTS.filter(r=>!r.interno).map(teja).join('');$('li').innerHTML=ROBOTS.filter(r=>r.interno).map(teja).join('');
+$('l').innerHTML=[...ROBOTS.filter(r=>!r.interno),...ROBOTS.filter(r=>r.interno)].map(teja).join('')+`<a class="d falta" data-wa="otro" style="--f3:${3-ROBOTS.length%3};--f6:${6-ROBOTS.length%6}">`+'<i aria-hidden=true>+</i><b>¿Y el suyo?</b></a>';$('cu').textContent=ROBOTS.length;T.push($('l').querySelector('[data-wa]'));
 // portada: pasan los robots hasta que la persona escoge
-const RONDA=['restaurante','ropa','taller','optica','hotel','peluqueria','ferreteria'].map(i=>R[i]).filter(Boolean);let k=0,ena=RONDA[0];
+const RONDA=['clinica','banco','concesionario','alcaldia','constructora','estetica','motos','inmobiliaria','restaurante','ropa'].map(i=>R[i]).filter(Boolean);let k=0,ena=RONDA[0];
 const pinta=(r,an)=>{ena=r;$('escena').innerHTML=escena(r,an?'cambia':'')};
 const nombra=()=>{$('hn').textContent=nom||'su negocio';for(const s of document.querySelectorAll('.esc')){const r=s.closest('#ficha')?act:ena;if(!r)continue;s.querySelector('.en span').textContent=de(r);s.querySelector('.ha').textContent=saluda(r)}enlaza()};
 const pon=v=>{nom=limpia(v).trim();sessionStorage.setItem('negocio',nom);nombra()};
-pinta(ena);if(nom){$('neg').value=nom;$('neg2').value=nom}nombra();
+pinta(ena);if(nom){sessionStorage.setItem('negocio',nom);$('neg').value=nom;$('neg2').value=nom}nombra();
 const listo=u=>new Promise(r=>{const i=new Image;i.onload=i.onerror=r;i.src=u});let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe($('escena'));
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(async()=>{if(!vis||document.hidden||$('ficha').open||document.activeElement==$('neg'))return;const r=RONDA[k=(k+1)%RONDA.length];await listo(r.foto);pinta(r,1)},3800);
 $('neg').oninput=e=>{pon(e.target.value);$('neg2').value=nom};$('neg2').oninput=e=>{pon(e.target.value);$('neg').value=nom};
@@ -34,10 +34,11 @@ $('fn').onsubmit=e=>{e.preventDefault();$('neg').blur();$('robots').scrollIntoVi
 // ficha de cada robot
 const F=$('ficha'),abre=(r,hash=1)=>{act=r;F.querySelector('.fe').innerHTML=escena(r,'cambia');$('ft').textContent=r.titulo;F.querySelector('ul').innerHTML=r.hace.map(h=>`<li>${h}</li>`).join('');$('ff').hidden=FIJO.has(r.id);F.querySelector('.fn').textContent=r.id=='perfumes'?'Es el robot de Paradisse Perfum, una tienda real.':r.id=='ventas'?'Las cifras y las personas son de ejemplo.':'El negocio, los productos y los precios son de ejemplo.';enlaza();if(PUENTE.giro())PUENTE.pone(F);if(!F.open)F.showModal();F.querySelector('.hoja').scrollTop=0;if(hash)history.replaceState(null,'','#'+r.id)};
 const cierra=()=>F.close();F.onclose=()=>{act=null;history.replaceState(null,'',location.pathname+location.search)};F.onclick=e=>{if(e.target==F||e.target.closest('.x'))cierra()};
-for(const g of['l','li'])$(g).onclick=e=>{const b=e.target.closest('.d');if(b)abre(R[b.dataset.n])};$('escena').onclick=()=>abre(ena);
-const entra=()=>{const r=act;sessionStorage.setItem('probo',r.id);location.href=r.ir||`demo.html?v=${window.VER||''}&n=${r.id}${nom?'&negocio='+encodeURIComponent(nom):''}`};$('entrar').onclick=entra;$('ff').onsubmit=e=>{e.preventDefault();entra()};
+$('l').onclick=e=>{const b=e.target.closest('.d[data-n]');if(b)abre(R[b.dataset.n])};$('escena').onclick=()=>abre(ena);
+const mide=(g,o,f)=>{try{window.gtag&&gtag('event',g,o);f&&window.fbq&&fbq('track',f,{content_name:'robots'})}catch{}};document.addEventListener('click',e=>{if(e.target.closest('[data-wa]'))mide('contacto_whatsapp',{pagina:'robots'},'Contact')});
+const entra=()=>{const r=act;mide('prueba_robot',{negocio:r.corto});sessionStorage.setItem('probo',r.id);location.href=r.ir||`demo.html?v=${window.VER||''}&n=${r.id}${nom?'&negocio='+encodeURIComponent(nom):''}`};$('entrar').onclick=entra;$('ff').onsubmit=e=>{e.preventDefault();entra()};
 $('comp').onclick=async e=>{const b=e.currentTarget,u=location.href.split(/[?#]/)[0]+(nom&&!FIJO.has(act.id)?'?negocio='+encodeURIComponent(nom):'')+'#'+act.id,d={title:'Robots RP ADS',text:nom?`Así se vería ${nom} con un robot`:'Mire este robot',url:u};if(navigator.share)return navigator.share(d).catch(()=>{});try{await navigator.clipboard.writeText(u);b.textContent='Copiado'}catch{prompt('Copie el enlace',u)}setTimeout(()=>b.textContent='Compartir',1800)};
 // al volver de un robot
 const vuelve=()=>{const r=R[sessionStorage.getItem('probo')];if(!r||sessionStorage.getItem('visto')==r.id)return;$('vol').querySelector('p').textContent=`¿Le gustó el robot de ${r.corto.toLowerCase()}?`;enlaza();$('vol').hidden=false};$('vol').querySelector('button').onclick=()=>{sessionStorage.setItem('visto',sessionStorage.getItem('probo'));$('vol').hidden=true};vuelve();addEventListener('pageshow',e=>e.persisted&&vuelve());
 $('pa').onclick=()=>PUENTE.panel();$('cr').onclick=()=>location.href='creditos.html';const acomoda=()=>{const g=PUENTE.giro();$('pg').classList.toggle('gir',!!g);if(g)PUENTE.pone($('pg'));else for(const p of['width','height','transform'])$('pg').style[p]=''};$('gi').onclick=()=>{localStorage.setItem('giro',(PUENTE.giro()+90)%360);acomoda()};onresize=acomoda;acomoda();
-const h=R[location.hash.slice(1)];if(h)abre(h,0);document.documentElement.dataset.listo=1})();
+const h=R[location.hash.slice(1)];if(h)abre(h,0);for(const a of document.querySelectorAll('.nv a[href^="#"]'))a.onclick=e=>{e.preventDefault();abre(R[a.hash.slice(1)])};document.documentElement.dataset.listo=1})();

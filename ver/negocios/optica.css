@@ -8,3 +8,5 @@ h1{font-weight:900;font-stretch:125%;letter-spacing:-4px;font-size:68px;line-hei
 /* cada montura en su lente; el precio a la vista */
 #tar .fo{border-radius:70px;border:9px solid #0B0B0B}#tar b{font-stretch:118%;font-weight:900}#tar em{font-stretch:105%;font-weight:900}#fic .fo{border-radius:130px;border:14px solid #0B0B0B}#pre b{font-stretch:115%;font-weight:900;font-size:78px}.alto #pre b{font-size:96px}#vit img{border-radius:120px;border:14px solid #0B0B0B}.tec button{border-radius:30px}#chips .s{background:#0B0B0B;color:#DDF02A}#turno b{font-stretch:120%}#urg b{color:#B3120A;font-stretch:90%}
 [data-propio] .logo{background:#DDF02B;border-radius:14px;padding:4px 14px 4px 0;position:relative;z-index:2}
+/* parado, los aros empiezan debajo de la cabecera: tapaban el letrero de «Demo» */
+.alto:not(.heroe):not(.cata) #fondo i{width:720px;height:720px;top:112px}.alto:not(.heroe):not(.cata) #fondo i:nth-child(1){left:180px}.alto:not(.heroe):not(.cata) #fondo i:nth-child(2){left:-570px}.alto:not(.heroe):not(.cata) #fondo i:nth-child(3){left:930px}

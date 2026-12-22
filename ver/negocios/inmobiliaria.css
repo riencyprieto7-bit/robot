@@ -11,3 +11,9 @@ h1{font-weight:800;letter-spacing:-3.5px;font-size:80px;line-height:1}.alto h1{f
 .alto #fondo i:nth-child(2){top:130px;height:720px}.alto #fondo i:nth-child(3){top:130px;height:720px}.alto.heroe #fondo i:nth-child(2),.alto.heroe #fondo i:nth-child(3){height:1130px}.alto.cata #fondo i:nth-child(2){top:120px;height:470px}.alto.cata #fondo i:nth-child(3){top:120px;height:470px}
 #pre b{font-size:62px}.alto #pre b{font-size:96px}#inf dl dd{font-size:30px}.alto #inf dl dd{font-size:40px}#inf dl{padding-top:8px}
 .alto.heroe h1{font-size:96px}
+/* los datos de la ficha van en fila y se leen: con los botones de «Separar» y «Al celular», apilados le quitaban el puesto a la foto */
+#inf dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 48px}#inf dl dt{font-size:21px;opacity:.85}.alto #inf dl dt{font-size:25px}
+.alto #palc small{white-space:normal;font-size:20px;line-height:1.25}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

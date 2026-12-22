@@ -7,3 +7,8 @@ h1{font-weight:800;letter-spacing:-3px;font-size:82px;line-height:1}.alto h1{fon
 .ops button{border-radius:60px}.ops .todo{background:#0A2F33;color:#FFF4E6}.ops b{letter-spacing:-1px}#tar .fo{border-radius:50px}#fic .fo{border-radius:60px 60px 60px 200px}#vit img{border-radius:999px 999px 60px 60px}#inf em,#pre b,#tar em{color:#0A5C5E}
 #turno b{color:#0A2F33;font-size:300px;letter-spacing:-10px}.alto #turno b{font-size:380px}#urg b{color:#B3121B;font-size:220px;letter-spacing:-8px}.tec button{border-radius:26px;background:#FFF4E6}
 .alto #fondo i:nth-child(2){top:150px}.alto.cata #fondo i:nth-child(2){top:130px}#fondo i:nth-child(2){top:140px}#urg b{line-height:1.2}
+/* con «Apartar con abono» y «Guardarla en mi celular» son dos filas de botones: el número cede para que nada toque el micrófono */
+.alto[data-p=enviada] #turno b{font-size:320px}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

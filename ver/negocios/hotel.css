@@ -7,3 +7,6 @@ h1{font-weight:300;letter-spacing:-2px;font-size:88px;line-height:1}.alto h1{fon
 .ops button{border-radius:18px}.ops b{font-family:Fraunces;font-weight:500;letter-spacing:-.5px}#tar .fo{border-radius:200px 200px 14px 14px}#tar b{font-family:Fraunces;font-weight:500}#fic .fo{border-radius:400px 400px 18px 18px}#vit img{border-radius:400px 400px 18px 18px}#inf em,#pre b,#tar em{color:#FF7A59}#pre span{opacity:.8}
 #turno b{color:#FF7A59;font-family:Fraunces;font-weight:300}#aviso b{font-family:Fraunces}.tec button{border-radius:14px;background:#F3E6CF;color:#0F3D2E}#urg b{color:#FF7A59}
 .alto #fondo i:nth-child(1){top:130px;height:760px}.alto.heroe #fondo i:nth-child(1){height:1180px}.alto.cata #fondo i:nth-child(1){top:120px;height:500px}.alto #fondo i:nth-child(2){top:180px}.alto.cata #fondo i:nth-child(2){top:140px}#fondo i:nth-child(1){top:120px}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

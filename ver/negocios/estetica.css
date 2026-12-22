@@ -1,0 +1,31 @@
+/* Valdaluz: blanco hueso de consultorio, azul petróleo y cobre; serifa serena, filetes finos y un halo de luz (la «luz del valle») detrás del robot */
+:root{--fondo:#F4EEE3;--tinta:#0B3440;--carta:#0F4C5C;--cartaT:#F7F2E8;--acento:#A85F30;--acentoT:#FFF8EE;--mic:#0B3440;--micT:#F4EEE3;--foco:#A85F30;--verde:#1F7A63;--ti:Fraunces;--tx:Manrope;--radio:10px}
+h1{font-weight:420;letter-spacing:-1.5px;font-size:80px;line-height:1.04}.alto h1{font-size:96px}.alto.heroe h1{font-size:108px}.logo{font-weight:500;font-size:52px;letter-spacing:.5px}.logo svg{fill:#A85F30}#sub{font-weight:500}
+/* el halo: disco claro con aro fino de cobre; abajo, la loma petróleo del valle */
+#fondo i:nth-child(1){left:60px;top:150px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#FFFDF8 0,#FBF6EC 58%,#EFE6D6 100%);box-shadow:0 0 0 2px #A85F30,0 0 0 30px #A85F3014,0 0 0 31px #A85F3040;transition:all var(--mov)}
+#fondo i:nth-child(2){left:-160px;top:900px;width:1120px;height:520px;border-radius:50%;background:#E7D5BE;box-shadow:inset 0 3px 0 #A85F30;transition:all var(--mov)}
+#fondo i:nth-child(3){left:0;top:0;width:100%;height:10px;background:linear-gradient(90deg,#0F4C5C 0 62%,#A85F30 62% 100%)}
+.cata:not(.alto) #fondo i:nth-child(1){left:-40px;top:330px;width:560px;height:560px}.cata:not(.alto) #fondo i:nth-child(2){left:-200px;top:930px;width:900px}
+.alto #fondo i:nth-child(1){left:206px;top:142px;width:666px;height:666px}.alto #fondo i:nth-child(2){left:-140px;top:730px;width:1360px;height:110px;border-radius:50% 50% 0 0/100% 100% 0 0}
+.alto.heroe #fondo i:nth-child(1){top:330px;width:760px;height:760px;left:160px}.alto.heroe #fondo i:nth-child(2){top:1240px}
+.alto.cata #fondo i:nth-child(1){left:65px;top:152px;width:350px;height:350px;box-shadow:0 0 0 2px #A85F30,0 0 0 24px #A85F3014,0 0 0 25px #A85F3040}.alto.cata #fondo i:nth-child(2){top:480px;height:70px}
+/* botones: petróleo con filete cobre a la izquierda; el principal, cobre */
+.ops button{border-radius:10px;box-shadow:inset 8px 0 0 #A85F30}.ops .todo{box-shadow:inset 8px 0 0 #0F4C5C}.ops b{font-family:Fraunces;font-weight:500;letter-spacing:-.4px}.ops span{font-weight:500}.cata:not(.alto) .ops.p-que{gap:8px}.cata:not(.alto) .ops.p-que button{min-height:74px;padding:7px 28px}.alto .ops.n9{gap:8px}.alto .ops.n9 button{min-height:122px}
+.g,.o,#mic,#esc,#tx,#tapa b,header button,#fm>button:last-child{border-radius:12px!important}.o{box-shadow:inset 0 0 0 2px currentColor}header button{border-width:2px}
+#chips button{border-radius:10px;box-shadow:inset 0 0 0 2px currentColor;font-weight:600;letter-spacing:.4px}#chips .s{box-shadow:inset 0 -6px 0 #A85F30}
+/* catálogo: foto con marco fino, nombre en serifa y rótulo en cobre */
+#tar .fo,#fic .fo,#vit img{border-radius:10px;box-shadow:0 0 0 2px #0F4C5C22}#tar b{font-family:Fraunces;font-weight:500;font-size:34px}#tar span{color:#8A4B22;opacity:1;font-weight:700;letter-spacing:.3px}
+#inf p{font-weight:500}#inf dl{border-top:2px solid #A85F30;padding-top:18px;margin-top:28px}#inf dl dd{font:500 62px/1 Fraunces;letter-spacing:-1px;color:#0F4C5C;margin:0}.alto #inf dl dd{font-size:74px}#inf dl dt{font-size:24px;font-weight:700;opacity:.8;margin-top:8px;letter-spacing:.2px}.alto #inf dl dt{font-size:29px}
+#inf>i{font-family:Fraunces;font-weight:420;color:#A85F30}
+#turno b{font-family:Fraunces;font-weight:420;color:#0F4C5C;font-size:300px;letter-spacing:-8px}.alto #turno b{font-size:336px}#turno span{color:#8A4B22;letter-spacing:.5px}#aviso{border-radius:12px}#aviso b{font-family:Fraunces;font-weight:500}
+#urg b{color:#C4161C;font-family:Fraunces;font-weight:600;line-height:.9}.alto #urg b{font-size:380px;margin-top:24px}.tec button{background:#FFFDF8;color:#0B3440;border-radius:10px;box-shadow:inset 0 0 0 2px #0F4C5C}#va li{font-size:32px}#pasos .es{background:#A85F30}
+#tv[data-p=cosa] #fic,#tv[data-p=grupo] #zona{padding-top:16px}
+/* revisión de la cita en horizontal: filas más juntas, para que no pisen el subtítulo ni la barra de hablar */
+#tv:not(.alto) #datos li{padding:7px 0}#tv:not(.alto) #pasos{margin-bottom:14px}.alto #nums button{height:98px}
+/* catálogo: el rótulo ocupa siempre lo mismo, así las fotos de una fila quedan del mismo alto aunque un nombre parta en dos renglones */
+#tar button>div{min-height:118px;align-content:start}.alto #tar button>div{min-height:166px}#tar.n2 button>div{min-height:0}
+/* pantallas llenas (el inicio ya lleva seis botones): al oír, la onda es más baja y el texto no aparta espacio, para que ningún botón quede debajo del micrófono */
+#tv:is([data-p=inicio],[data-p=dato],[data-p=turno],[data-p=enviada],[data-p=plan],[data-p=chequeo]) #onda{height:46px}#tv:is([data-p=inicio],[data-p=dato],[data-p=turno],[data-p=enviada],[data-p=plan],[data-p=chequeo]) #onda i{height:42px}#tv:is([data-p=inicio],[data-p=dato],[data-p=turno],[data-p=enviada],[data-p=plan],[data-p=chequeo]):is(.oyendo,.piensa) #sub{min-height:0}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

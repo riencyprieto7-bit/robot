@@ -9,3 +9,10 @@ h1{font-weight:800;font-stretch:72%;letter-spacing:-1.5px;font-size:92px;line-he
 #turno b{color:#24170D;font-stretch:72%}.tec button{border-radius:6px}#urg b{color:#8A0E0E}#aviso b{font-family:JetMono}
 /* el tablero solo detrás del robot */
 .alto #fondo i:nth-child(1){top:130px;height:740px}.alto.heroe #fondo i:nth-child(1){height:1150px}.alto.cata #fondo i:nth-child(1){top:120px;height:480px}#fondo i:nth-child(1){top:120px}#inf em,#pre b,#tar em{color:#24170D}
+/* seis botones en el inicio; cuatro obras por columna; y el título de las pantallas de cuentas, que no se meta bajo el marco */
+.alto .ops.n6 b{font-size:46px}
+#tv:not(.alto) #palc:not(.una) section{gap:8px}#tv:not(.alto) #palc:not(.una) button{padding:8px 22px}
+.alto[data-p=pro-cuotas] h1,.alto[data-p=pro-pago] h1,.alto[data-p=pro-llevar] h1{padding-top:24px}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

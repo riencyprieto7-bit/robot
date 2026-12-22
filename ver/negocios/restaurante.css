@@ -9,3 +9,6 @@ header{color:#FFF6E3}#ej{background:#FFF1D2;color:#3A140B;opacity:1;border-radiu
 .pl b{font-family:Fraunces;font-weight:800;letter-spacing:-.4px}.pl em,#uno em{font-style:normal}
 #turno b{color:#FFC02E;letter-spacing:-8px}#vit img{border-radius:34px;box-shadow:0 26px 50px rgba(70,10,0,.45)}
 #mic{box-shadow:0 10px 0 #0B3F25}#mic.oye{box-shadow:none}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

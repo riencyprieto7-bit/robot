@@ -10,3 +10,11 @@ h1{font-weight:900;font-stretch:64%;font-style:italic;text-transform:uppercase;l
 /* las franjas solo detrás del robot, nunca debajo de los títulos */
 #fondo i:nth-child(1){width:900px;clip-path:polygon(22% 0,100% 0,70% 100%,0 100%)}.alto #fondo i:nth-child(1){top:120px;left:-60px;width:1200px;height:720px;clip-path:polygon(10% 0,100% 0,88% 100%,0 100%)}.alto.heroe #fondo i:nth-child(1){height:1060px}.alto.cata #fondo i:nth-child(1){top:110px;height:480px;width:620px}.cata:not(.alto) #fondo i:nth-child(1){width:700px}
 .alto.heroe h1{font-size:112px}
+/* pantallas de planes, pagos y opinión: tinta sobre el rosado para que se lea de lejos, y las franjas terminan antes de la tilde del título */
+#tv #pniv .rec{color:#1F0E45}#tv #pniv .rec em{color:#1F0E45;background:#F4FFD9}.alto.cata #fondo i:nth-child(1){height:436px}
+/* el título en su propia capa: si no, Chrome deja un hilito de la tilde del título anterior */
+h1{will-change:transform}
+.alto[data-p^=pro-] h1{line-height:1.02}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

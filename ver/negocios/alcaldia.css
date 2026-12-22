@@ -1,0 +1,44 @@
+/* Alcaldía de Samanía: el arco de la ventanilla detrás del robot, papel gris claro, azul marino de letrero y el ribete amarillo y verde del chaleco al pie. Sobrio y de letra grande */
+:root{--fondo:#ECEEF2;--tinta:#101B45;--carta:#13265C;--cartaT:#FFFFFF;--acento:#F6B900;--acentoT:#101B45;--mic:#101B45;--micT:#FFFFFF;--foco:#0E8F5B;--verde:#0E8F5B;--ti:Fraunces;--tx:Archivo;--radio:14px}
+/* el arco */
+#fondo i:nth-child(1){left:95px;top:150px;width:700px;height:940px;border-radius:350px 350px 0 0;background:#fff;box-shadow:0 0 0 14px rgba(19,38,92,.07),0 0 0 15px rgba(19,38,92,.16);transition:all var(--mov)}
+/* el ribete: amarillo y verde, de lado a lado */
+#fondo i:nth-child(2){left:0;right:0;bottom:0;height:14px;background:#F6B900}#fondo i:nth-child(3){left:0;right:0;bottom:14px;height:6px;background:#0E8F5B}
+.cata:not(.alto) #fondo i:nth-child(1){left:55px;top:400px;width:510px;height:700px;border-radius:255px 255px 0 0}
+.alto #fondo i:nth-child(1){left:150px;top:128px;width:780px;height:738px;border-radius:390px 390px 0 0}.alto.heroe #fondo i:nth-child(1){left:90px;top:170px;width:900px;height:1190px;border-radius:450px 450px 0 0}.alto.cata #fondo i:nth-child(1){left:60px;top:128px;width:372px;height:436px;border-radius:186px 186px 0 0}.alto.espera #fondo i:nth-child(1){left:100px;top:130px;width:880px;height:1130px;border-radius:440px 440px 0 0}
+h1{font-weight:600;letter-spacing:-1.6px;line-height:1.05}.logo b{font:600 40px/1 Fraunces;letter-spacing:-.6px}.logo svg{width:62px;height:62px;fill:#13265C}.logo{gap:14px}#ej{font-size:19px;max-width:250px;border-left:5px solid #F6B900;padding-left:14px;margin-left:20px}
+header button{border-radius:12px;border-width:3px;font-stretch:94%}
+/* botones de letrero: rectos, con la pestaña amarilla */
+.ops button{box-shadow:inset 12px 0 0 #F6B900;padding-left:40px}.ops .todo{box-shadow:inset 12px 0 0 #13265C}.ops b{font-stretch:94%;letter-spacing:-.4px}.ops span{font-weight:600;opacity:.9}
+.g,.o,#mic,#esc,#tx,#tapa b,#fm>button:last-child{border-radius:16px!important}.g,.o{font-stretch:94%}#onda i{background:#13265C}#cajita span::after{background:#13265C}#pasos .es{background:#0E8F5B}
+#dato{font-weight:600;font-size:44px;line-height:1.24}.alto #dato{font-size:54px}
+/* lista: la ventanilla como etiqueta, bajo la foto */
+#tar i{justify-self:start;font:700 21px/1 JetMono;background:#F6B900;color:#101B45;padding:7px 12px 6px;border-radius:6px;margin-bottom:9px;text-transform:uppercase;letter-spacing:.5px}.alto #tar i{font-size:25px}#tar b{font:800 31px/1.08 Archivo;font-stretch:94%}.alto #tar b{font-size:38px}#tar .fo{box-shadow:0 0 0 3px rgba(19,38,92,.14)}
+/* ficha: etiqueta de ventanilla, texto, y tres renglones de datos */
+#inf>i{display:inline-block;font:700 30px/1 JetMono;background:#13265C;color:#fff;padding:12px 18px 10px;border-radius:8px;margin-bottom:18px;text-transform:uppercase;letter-spacing:1px;box-shadow:inset 10px 0 0 #F6B900;padding-left:28px}.alto #inf>i{font-size:32px}
+#inf p{font-size:30px;line-height:1.28}.alto #inf p{font-size:34px}
+/* parada: la foto a un lado, alta, y los datos al otro */
+.alto #fic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:32px;align-items:center}.alto #fic .fo{height:auto;max-height:100%;aspect-ratio:1/1.18}.alto[data-p=cosa] .fila{gap:12px}.alto[data-p=cosa] .fila button{padding:22px 24px!important;font-size:30px}#fic .fo{box-shadow:0 0 0 3px rgba(19,38,92,.14)}#fic{margin-top:16px}
+/* cita acostada: cinco datos caben sin tocar el micrófono */
+#datos li{padding:9px 0}#datos b{font-size:33px}.alto #datos li{padding:24px 0}.alto #datos b{font-size:43px}
+#inf dl{margin-top:18px;border-top:5px solid #13265C}#inf dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:18px;padding:9px 0;border-bottom:2px solid rgba(19,38,92,.2)}#inf dl dd{order:2;font-size:29px;font-weight:800;text-align:right;font-stretch:94%}#inf dl dt{font-size:23px;font-weight:600;opacity:.8}.alto #inf dl dd{font-size:33px}.alto #inf dl dt{font-size:24px;line-height:1.15}.alto #inf dl div{padding:12px 0;gap:12px}
+/* el turno, como tiquete */
+#turno{align-self:flex-start;background:#fff;border-radius:14px;padding:30px 54px 34px 62px;box-shadow:inset 16px 0 0 #F6B900,0 0 0 3px rgba(19,38,92,.14);min-width:560px}#turno span{font:700 30px/1 JetMono;text-transform:uppercase;letter-spacing:2px;color:#0E8F5B}#turno b{font:700 240px/.95 JetMono;letter-spacing:-14px;margin:10px 0 0 -8px}.alto #turno b{font-size:220px}#turno p{font-size:31px;margin-top:14px;padding-top:16px;border-top:3px dashed rgba(19,38,92,.35)}.alto #turno{align-self:stretch;padding:24px 44px 26px 58px}.alto #turno p{font-size:31px}.alto #va{margin-top:24px}#turno .l{font-size:150px;letter-spacing:-6px}
+#va li{font-size:28px}#aviso{border-radius:14px}#aviso b{font:700 116px/1 JetMono;letter-spacing:-6px}
+#urg b{color:#C4161C;font:900 370px/.8 Archivo;font-stretch:78%;letter-spacing:-8px}.alto #urg b{font-size:500px}
+.tec button{background:#fff;color:#101B45;border-radius:10px;box-shadow:inset 0 0 0 3px rgba(19,38,92,.3)}#vit img{border-radius:14px}#cod{border-radius:14px;box-shadow:0 0 0 3px rgba(19,38,92,.14)}
+/* «¿Trajo todo?»: la lista para chulear */
+#chkt{display:flex;align-items:baseline;gap:22px;margin-bottom:16px;flex:none}#chkt b{font:600 40px/1.05 Fraunces;letter-spacing:-.8px}#chkt span{font:700 24px/1 JetMono;color:#0E8F5B;text-transform:uppercase;white-space:nowrap}
+#chk{display:grid;gap:12px;align-content:start}#tv:not(.alto) #chk:is(.n4,.n5){grid-template-columns:1fr 1fr}
+#chk button{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:22px;align-items:center;text-align:left;background:#fff;color:#101B45;border-radius:14px;padding:14px 24px;min-height:96px;box-shadow:inset 0 0 0 3px rgba(19,38,92,.2);animation:e .4s cubic-bezier(.2,1.2,.4,1) backwards}#chk button:nth-child(2){animation-delay:.05s}#chk button:nth-child(n+3){animation-delay:.1s}#chk button:active{transform:scale(.98)}
+#chk button::before{content:'';grid-row:1/3;width:58px;height:58px;border-radius:12px;box-shadow:inset 0 0 0 5px #13265C;display:grid;place-items:center;font:900 42px/1 Archivo}
+#chk .ya{background:#DFF3E8;box-shadow:inset 0 0 0 4px #0E8F5B}#chk .ya::before{content:'✓';background:#0E8F5B;color:#fff;box-shadow:none}
+#chk b{font-size:30px;font-weight:800;line-height:1.1;font-stretch:94%}#chk span{grid-column:2;font-size:22px;line-height:1.2;font-weight:600;opacity:.8;margin-top:3px}
+.alto #chkt b{font-size:52px}.alto #chkt span{font-size:30px}.alto #chk{gap:16px}.alto #chk button{min-height:136px;padding:20px 30px;grid-template-columns:76px minmax(0,1fr)}.alto #chk button::before{width:74px;height:74px;font-size:54px}.alto #chk b{font-size:40px}.alto #chk span{font-size:28px}
+#tv:is([data-p=chequeo],[data-p=pagar]) #zona{justify-content:flex-start;padding-top:14px}#tv[data-p=pagar]:not(.oyendo):not(.piensa) #sub{display:none}
+/* la opinión no pide reseña de Google: es una entidad pública. Queda el gracias, grande, y el botón */
+#tv[data-p=pro-gracias] :is(#pgoo,.pq>div:last-child p:nth-last-of-type(-n+2)){display:none}#tv[data-p=pro-gracias] .pq{display:flex;align-items:center;flex:1}#tv[data-p=pro-gracias] .pst{font-size:96px;line-height:1.1;margin-bottom:14px}
+/* «¿Trajo todo?» parada: con «Llevarme la lista» son cuatro botones, y van en un renglón */
+.alto[data-p=chequeo] .fila{gap:10px;flex-wrap:nowrap}.alto[data-p=chequeo] .fila button{padding:20px 20px;font-size:29px}
+/* pantallas llenas (el inicio ya lleva seis botones): al oír, la onda es más baja y el texto no aparta espacio, para que ningún botón quede debajo del micrófono */
+#tv:is([data-p=inicio],[data-p=dato],[data-p=turno],[data-p=enviada],[data-p=plan],[data-p=chequeo]) #onda{height:46px}#tv:is([data-p=inicio],[data-p=dato],[data-p=turno],[data-p=enviada],[data-p=plan],[data-p=chequeo]) #onda i{height:42px}#tv:is([data-p=inicio],[data-p=dato],[data-p=turno],[data-p=enviada],[data-p=plan],[data-p=chequeo]):is(.oyendo,.piensa) #sub{min-height:0}

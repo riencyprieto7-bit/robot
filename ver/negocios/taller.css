@@ -8,3 +8,12 @@ h1{font-weight:900;font-stretch:66%;text-transform:uppercase;letter-spacing:-1px
 /* la placa amarilla, como la del carro */
 #turno .l,#tv:has([data-p]) .placa{align-self:flex-start;background:#FFD400;color:#071046;border:10px solid #071046;outline:10px solid #FFD400;margin:22px 10px 12px;padding:14px 40px 6px;font-stretch:78%;letter-spacing:6px}#va li{font-weight:800}#va .ya{border-color:#FFD400}#va .es{border-color:#fff}#aviso b{font-stretch:74%;letter-spacing:4px}#urg b{font-stretch:75%}
 .alto .espera #fondo i:nth-child(1),.alto.espera #fondo i:nth-child(1){height:1100px}
+/* seis botones en el inicio, los planes con el corte de la casa, y la tilde de las mayúsculas en el título de las cuotas */
+.alto .ops.n6 b{font-size:44px}.alto .ops.n6 button{padding-top:16px;padding-bottom:16px}
+#pniv article button{border-radius:0!important;clip-path:var(--corte)}#pniv article button:not(.g){border:0;background:#0B1A5E;color:#fff}
+#tv[data-p=pro-cuotas] h1{padding-top:.16em;margin-top:-.1em}
+/* acostada, la lista de «¿Está todo bien?» se metía bajo el micrófono */
+#tv:not(.alto) #datos li{padding:9px 0}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

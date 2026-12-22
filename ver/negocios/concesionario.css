@@ -28,3 +28,9 @@ dl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;border-top:2
 .alto.espera h1{font-size:84px!important}.alto.espera #sub{min-height:0}#tv:not(.alto) #vit{bottom:215px;height:470px}
 .alto #gira{height:560px}.alto #minis .car{height:136px}#tv[data-p=carro] .fila button{padding-left:26px;padding-right:26px}.alto[data-p=carro] .fila button{font-size:32px}.alto #valor{margin-top:56px}.alto #zona>.car{height:540px}
 #tv:not(.alto) #gira{height:352px}#tv:not(.alto).cata #sub{min-height:58px}
+/* inicio de seis botones, parado; y la letra pequeña de «¿cuál me alcanza?», que con cifras tan largas no cabe en un renglón */
+.alto .ops.n6 b{font-size:42px}
+.alto #palc small{white-space:normal;font-size:20px;line-height:1.25}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

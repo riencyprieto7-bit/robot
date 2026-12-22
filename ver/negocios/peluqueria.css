@@ -7,3 +7,9 @@ h1{font-weight:600;font-style:italic;letter-spacing:-2px;font-size:84px;line-hei
 .ops button{border-radius:34px 34px 34px 6px}.ops b{font-family:Fraunces;font-style:italic;font-weight:600;letter-spacing:-.5px}#tar .fo{border-radius:30px 30px 160px 30px}#tar b{font-family:Fraunces;font-style:italic;font-weight:600}#fic .fo{border-radius:30px 220px 30px 30px}#vit img{border-radius:300px 300px 40px 40px}#inf em,#pre b,#tar em{color:#E8613C}
 #turno b{color:#E8613C;font-family:Fraunces;font-style:italic;font-size:300px}.alto #turno b{font-size:380px}#aviso b{font-family:Fraunces;font-style:italic}.tec button{border-radius:22px}#urg b{color:#C4161C}
 .alto #fondo i:nth-child(1){top:120px}.alto #fondo i:nth-child(2){top:150px}.alto.cata #fondo i:nth-child(1){top:110px}.alto.cata #fondo i:nth-child(2){top:120px}#fondo i:nth-child(1){top:110px}
+/* parado, las ondas terminan antes del título: detrás de la letra no la dejaban leer */
+.alto #fondo i:nth-child(1){height:740px;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}.alto.heroe #fondo i:nth-child(1){height:1290px}.alto.cata #fondo i:nth-child(1){height:500px}
+#zona #pniv .rec{color:var(--tinta)}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

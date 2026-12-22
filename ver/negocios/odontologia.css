@@ -1,8 +1,11 @@
 /* Marfilia: azul de bata limpia y coral de encía; una sonrisa enorme de fondo y formas redondas */
-:root{--fondo:#BFE4FF;--tinta:#0A2A6B;--carta:#FFFFFF;--cartaT:#0A2A6B;--acento:#FF5A5F;--acentoT:#1B0508;--mic:#0A2A6B;--micT:#FFFFFF;--foco:#0A2A6B;--verde:#0B7A53;--ti:Manrope;--tx:Manrope;--radio:46px}
+:root{--fondo:#BFE4FF;--tinta:#0A2A6B;--carta:#FFFFFF;--cartaT:#0A2A6B;--acento:#FF5A5F;--acentoT:#1B0508;--mic:#0A2A6B;--micT:#FFFFFF;--foco:#0A2A6B;--verde:#0B7A53;--ti:Manrope;--tx:Manrope;--radio:46px;--estrella:#FFC93C;--estrellaT:#0A2A6B}
 h1{font-weight:800;letter-spacing:-3.5px}.logo{font-weight:800;letter-spacing:-2px;font-size:48px}.logo svg{fill:#FF5A5F}
 /* la sonrisa: labio coral, dientes blancos */
 #fondo i:nth-child(1){width:1500px;height:1500px;border-radius:50%;left:-380px;top:-560px;border:150px solid #FF5A5F;clip-path:inset(62% 0 0 0);transition:all var(--mov)}#fondo i:nth-child(2){width:1200px;height:1200px;border-radius:50%;left:-230px;top:-410px;border:120px solid #fff;clip-path:inset(60% 0 0 0);transition:all var(--mov)}#fondo i:nth-child(3){display:none}
 .alto #fondo i:nth-child(1){width:1700px;height:1700px;left:-310px;top:-890px;border-width:120px}.alto #fondo i:nth-child(2){width:1460px;height:1460px;left:-190px;top:-770px;border-width:100px}
 .alto.heroe #fondo i:nth-child(1){top:-330px}.alto.heroe #fondo i:nth-child(2){top:-210px}.alto.cata #fondo i:nth-child(1){width:900px;height:900px;left:-250px;top:-410px;border-width:70px}.alto.cata #fondo i:nth-child(2){width:760px;height:760px;left:-180px;top:-340px;border-width:60px}.cata:not(.alto) #fondo i:nth-child(1){left:-660px;top:-420px}.cata:not(.alto) #fondo i:nth-child(2){left:-510px;top:-270px}
 .ops button{border-radius:60px;padding-left:44px}.ops .todo{border-radius:80px}.g,.o{font-weight:800}.ops b{letter-spacing:-1px}#tar .fo{border-radius:46px}#tar button:nth-child(even) .fo{border-radius:46px 46px 150px 46px}#tar button:nth-child(odd) .fo{border-radius:150px 46px 46px 46px}#fic .fo{border-radius:46px 46px 240px 46px}#vit img{border-radius:60px 60px 220px 60px}.tec button{border-radius:30px}#turno b{color:#0A2A6B}#urg b{color:#C4161C}
+
+/* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
+#tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}

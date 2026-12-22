@@ -15,4 +15,12 @@
 /* parada: las ondas de la peluquería terminan antes del título, y el aro de la óptica no cruza el letrero de demo */
 [data-neg=peluqueria] #tv.alto:not(.heroe):not(.cata):not(.espera) #fondo{bottom:auto;height:866px;overflow:hidden}[data-neg=optica] #tv.alto #ej{background:var(--fondo);opacity:1;padding:4px 8px;border-radius:8px}
 .hoja .hn{border-top:2px solid #D3CCB8;padding-top:12px;margin:4px 0}
+/* con control remoto: marco que se ve de lejos, sobre cualquier color */
+#marco{position:fixed;z-index:120;display:none;pointer-events:none;border:7px solid #fff;box-shadow:0 0 0 5px #0B0C10,inset 0 0 0 4px #0B0C10}.mando :focus{outline:0!important}
+.htv{list-style:none;padding:0;margin:4px 0 14px}.htv li{display:flex;align-items:center;gap:14px;justify-content:space-between;border-top:2px solid #D3CCB8;padding:12px 0}.htv b{font:900 34px/1 Archivo;margin-right:8px;font-variant-numeric:tabular-nums}.htv small{display:block;color:#5B5A52;font-size:15px}.hoja .htv button{background:#FF3B30;color:#160302;padding:14px 20px;font-size:18px;flex:none}.hoja .htv [data-no]{background:#E2DDCD;color:#15161B}
+
+/* páginas de «Lo nuevo»: la salida va donde no tapa nada. Con la cámara ya prendida, el robot que saluda queda limpio: se sale por «Ajustes» */
+.volver.flota{position:fixed;left:18px;top:14px;margin:0;z-index:60}body:has(#pu[hidden]) .volver.flota{display:none}
+.volver.cabe{flex:none;margin:0;padding:12px 22px;min-height:48px}@media(max-width:700px){.volver.cabe~#nom{display:none}.volver.cabe{padding:10px 16px;font-size:16px}}
+.volver.fila{margin:10px 18px}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}
