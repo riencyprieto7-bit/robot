@@ -1,5 +1,7 @@
 // Hilo aparte que busca el cuerpo (hombros, brazos y cadera) y separa pelo, piel y ropa, para que la prenda siga a la persona y el pelo y las manos queden por delante.
 // Modelos de Google (Apache-2.0) en probar/mp/; el motor es el mismo del probador de gafas. Todo pasa en este equipo.
+// Candado: el motor de Google manda estadísticas de uso (no la imagen). Aquí adentro solo se pide a la misma casa; a lo demás se le contesta «listo» sin que salga nada.
+{const casa=u=>{try{const x=new URL(typeof u=='string'?u:u.url||String(u),self.location);return/^(data|blob):$/.test(x.protocol)||x.origin==self.location.origin}catch{return false}},pide=self.fetch.bind(self);self.fetch=(u,o)=>casa(u)?pide(u,o):Promise.resolve(new Response('',{status:200}));if(self.XMLHttpRequest){const abre=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u,...r){if(!casa(u))throw Error('cerrado');return abre.call(this,m,u,...r)}}for(const k of['WebSocket','EventSource','WebTransport'])try{self[k]=undefined}catch{}}
 let MP='/mp';try{importScripts(MP+'/vision_bundle.js')}catch(e){MP=new URL('../probador/mp',self.location).href;importScripts(MP+'/vision_bundle.js')}
 let dl='GPU',t0=0,ciego=0;const K={},aqui=f=>new URL('mp/'+f,self.location).href;let base=null;
 const abre=async d=>{const V=self.Vision,f=base||(base=await V.FilesetResolver.forVisionTasks(MP));return{

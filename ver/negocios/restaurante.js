@@ -47,7 +47,66 @@ globalThis.NEG={id:'restaurante',orden:1,nombre:'Zumbelé',rubro:'Restaurante',s
    conceptos:[{id:'grupo',n:'Mesa para un grupo',valor:100000,d:'Se descuenta de la cuenta',k:'mesa|grupos?|cumple\\w*|somos'},{id:'evento',n:'Evento o celebración',valores:[200000,500000,1000000],k:'eventos?|celebraci\\w+|grados?|empresa|boda|matrimonio|fiesta|bautizo'}],
    medios:[{tipo:'link',n:'Tarjeta o PSE',nota:'Antes de pagar, confirmá en la caja el día, la hora y el cupo.'},{tipo:'llave',n:'Llave Bre-B',nota:'Antes de pagar, confirmá en la caja el día, la hora y el cupo.'}],comprobante:'en la caja',wa:1},
   opina:1,marcador:1},
- frases:{'reserva-wa':'Escaneá el código, completá cuántos son, qué día, y a qué hora, y mandanos el mensaje.'},
+ // lo que una persona del local puede hacer por quien está aquí (comun/recado.js)
+ recados:{lugar:{t:'¿En qué mesa estás?',tipo:'mesa',n:12,ops:['Terraza','Barra',['Todavía sin mesa','sin mesa|no (?:tengo|tenemos) mesa']]},
+  areas:{salon:'Salón',cocina:'Cocina',caja:'Caja',limpieza:'Aseo'},
+  cosas:[
+  // el agua de la carta es la botella y se cobra: solo «un vaso de agua» es de cortesía. «Un agua» sigue siendo del pedido
+  {id:'vaso',n:'Vaso de agua',v:'un vaso de agua',max:6,gana:1,area:'salon',k:'(?:vas(?:o|os|ito|itos)|jarr(?:a|ita)) (?:de |con )agua|agua de la llave'},
+  {id:'hielo',area:'salon'},
+  {id:'servilletas',area:'salon'},
+  {id:'cubiertos',area:'salon'},
+  {id:'plato',n:'Plato para compartir',v:'un plato para compartir',max:8,area:'salon',k:'plat(?:o|os|ico|icos|ito|itos) (?:vaci[oa]s?|extra|aparte|limpi[oa]s?|para (?:compartir|repartir|partir))|otro plat(?:o|ico|ito)'},
+  {id:'salsas',area:'cocina',cual:1,k:'salsas?|salsitas?|sal\\b(?! de)|azucar|limon(?:es|cito)?(?= *$| (?:extra|partido|por favor|para))|aji(?:cito)?|mayonesa|mostaza'},
+  {id:'sillabebe',area:'salon'},
+  {id:'silla',n:'Otra silla',area:'salon'},
+  {id:'calentar',n:'Calentar un plato',v:'que me calienten el plato',max:1,aviso:1,area:'cocina',k:'(?:re)?cal(?:ient|ent)\\w+ (?:el |la |un |este |esta |mi |lo |los )?(?:\\w+ )?(?:plato|comida|sopa|sancocho|arroz|carne|chuleta|hamburguesa|tetero|compota)|(?:plato|comida|sopa|sancocho|arroz|carne|chuleta|hamburguesa) (?:\\w+ )?(?:esta|llego|quedo|vino) (?:muy |toda? )?fri[oa]'},
+  {id:'empacar',n:'Empacar lo que sobró',v:'que me empaquen lo que sobró',max:1,aviso:1,area:'cocina',k:'emp(?:ac|aq)\\w+ (?:lo que (?:sobro|quedo|nos quedo|me quedo|queda)|las sobras|esto|el resto)|(?:una |la )?(?:caja|cajita|bolsa|bolsita) para (?:llevarme |llevar |empacar )?(?:lo que (?:sobro|quedo|me quedo)|las sobras|el resto)|para llevar lo que (?:sobro|quedo)'},
+  {id:'mascota',n:'Agua para la mascota',v:'agua para mi perro',max:1,aviso:1,area:'salon',k:'(?:(?:tac|plat|vas|cocac)\\w+ (?:de |con ))?(?:agua|aguita) (?:para|pa|pal) (?:el |la |mi |mis |los )*(?:perr\\w+|gat\\w+|mascotas?|cachorr\\w+)'},
+  {id:'aire',n:'Ventilador o aire',v:'que prendan el ventilador',area:'salon'},
+  {id:'limpieza',n:'Limpiar la mesa',v:'que limpien la mesa',area:'limpieza'},
+  {id:'bano',area:'limpieza'}],
+  planes:[
+  {id:'cumple',t:'Celebrar algo especial',d:'Cumpleaños, grado, aniversario',k:'(?<!\\b(?:abon|anticip|pag|cuest|val)\\w* .*)(?:cumple\\w*|cumplo anos|cumplimos anos|celebr\\w+)',pide:[
+   {campo:'gente',tipo:'numero',si:D=>D.personas===0,voz:'re-cumple',t:'¿Cuántas personas son?'},
+   {campo:'personas',tipo:'numero',lee:(t,es)=>NEG.gente(t,es),voz:'re-cumple',t:'¿Cuántas personas son?'},
+   {campo:'hora',tipo:'hora',lee:(t,es)=>es&&/^(?:ya|ahora|ahorita|en este momento)\b/.test(t)&&!/\d|\ba las\b/.test(t)?Date.now()+6e4:null,entre:[11,22],t:'¿A qué hora es?'},
+   {campo:'mesa',tipo:'lugar',lee:(t,es)=>es&&RECADO._prueba.sitio(' mesa '+t.replace(/^(?:(?:en|a|la|el|es|estoy|numero|mesa) )+/,'')+' ').t||null,si:D=>D.hora<Date.now()+45*6e4,t:'¿Ya tienen mesa?'},
+   {campo:'torta',tipo:'si',t:'¿Y la torta?',ops:[['Traemos la nuestra','Se la guardamos en la nevera','propia','(?:traemos|llevamos|traigo|llevo|con|la|nuestra) (?:\\w+ )?(?:torta|pastel|ponque)|la nuestra|torta|ponque'],['Un postre de la casa','Se paga aparte','postre','postres?|flan|cholado'],['Sin torta','','no','nada']],lee:(t,es)=>/\bsin (?:torta|postre|ponque)\b/.test(t)||es&&/^(?:no|nada|ningun\w*)\b/.test(t)?'no':es&&/^(?:si|claro|dale)$/.test(t)?'propia':null},
+   {campo:'canto',tipo:'si',t:'¿Le cantamos?',lee:t=>/\bsin (?:cantar|cancion)|que no (?:le )?canten|da pena\b/.test(t)?false:/\bcant\w+|cancion\b/.test(t)?true:null},
+   {campo:'alergia',tipo:'si',voz:'re-alergia',t:'¿Alguien tiene una alergia?',ops:['Nadie',['Gluten','','Sin gluten','(?:sin )?gluten|celiac\\w*|harinas?'],['Maní o nueces','','Sin maní ni nueces','mani|nuez|nueces|almendras?'],['Lácteos','','Sin lácteos','lacte\\w+|leche|lactosa|queso'],['Mariscos','','Sin mariscos','mariscos?|camaron\\w*|pescado'],['Otra','Lo hablan con la cocina','Otra','otra alergia']],lee:(t,es)=>es&&/^(?:si|claro|otra|no (?:lo )?(?:se|estoy segur[oa]))$/.test(t)?'Otra':es&&/^(?:no|nadie|ningun\w*)\b/.test(t)||/\b(?:sin|nadie (?:tiene|con)|ninguna?) alergias?\b/.test(t)?'Nadie':null}],
+   tareas:D=>{const L=D.mesa?{}:{lugar:'Mesa por asignar'};return[
+   {area:'salon',que:'Mesa lista para '+(D.gente||D.personas),para:D.para-20*6e4,nota:'Celebración. Confirmar primero que hay mesa',...L},
+   D.alergia!='Nadie'&&{area:'cocina',que:'Confirmar una alergia antes de servir',para:D.para,nota:D.alergia+'. Hablarlo con la mesa',...L},
+   D.torta=='propia'&&{area:'cocina',que:'Guardar la torta en la nevera',para:D.para,...L},
+   D.torta!='no'&&{area:'cocina',que:D.torta=='propia'?'Llevar la torta a la mesa':'Postre para quien celebra',para:D.para+60*6e4,nota:D.torta=='propia'?'Con platos y cubiertos para '+(D.gente||D.personas):'Preguntar cuál quieren. Se paga aparte',...L},
+   D.canto&&{area:'salon',que:'Cantarle a quien celebra',para:D.para+60*6e4,nota:'Preguntar en la mesa el nombre y qué celebran',...L}]}},
+  {id:'juntar',t:'Somos un grupo',d:'Mesas juntas, sillas de bebé y cuentas',k:'(?:junt|un)(?:ar|an|en|ame|enme|arnos|amos|e) (?:las |dos |tres |unas |varias )*mesas|mesas (?:juntas|unidas)|(?:somos|venimos en|vinimos en) (?:un )?grupo(?! grande)',pide:[
+   {campo:'gente',tipo:'numero',si:D=>D.personas===0,voz:'re-grupo',t:'¿Cuántos son en total?'},
+   {campo:'personas',tipo:'numero',lee:(t,es)=>NEG.gente(t,es),voz:'re-grupo',t:'¿Cuántos son en total?'},
+   {campo:'mesa',tipo:'lugar',lee:(t,es)=>es&&RECADO._prueba.sitio(' mesa '+t.replace(/^(?:(?:en|a|la|el|es|estoy|numero|mesa) )+/,'')+' ').t||null,t:'¿En qué mesa están?'},
+   {campo:'bebes',tipo:'si',t:'¿Sillas para bebé?',ops:[['Ninguna','',0,'ningun\\w*|sin bebes?'],['Una','',1,'un(?:a|o)? (?:silla|bebe|nin[oa])'],['Dos','',2,'dos (?:sillas|bebes|nin[oa]s)'],['Tres','',3,'tres (?:sillas|bebes|nin[oa]s)']],lee:(t,es)=>{const m=t.match(/\b(un|una|dos|tres) (?:sillas? (?:de |para )?)?(?:bebes?|nin[oa]s?)\b/)||es&&t.match(/^(?:si )?(una?|dos|tres)$/);return m?{un:1,una:1,dos:2,tres:3}[m[1]]:!es?null:/^(?:no|ningun\w*|sin)\b/.test(t)?0:/^(?:si|claro)$/.test(t)?1:null}},
+   {campo:'cuenta',lee:(t,es)=>es&&/^una\b/.test(t)?'una':null,t:'¿Cómo van a pagar?',ops:[['Una sola cuenta','','una','una sola|todo junto|junt[oa]s?|yo pago'],['Cuentas separadas','Cada quien lo suyo','separadas','separad[oa]s?|aparte|cada (?:uno|quien)|lo suyo']]}],
+   tareas:D=>[
+   {area:'salon',que:'Juntar mesas para '+(D.gente||D.personas)},
+   {area:'salon',que:'Cubiertos y servilletas para '+(D.gente||D.personas)},
+   D.bebes&&{area:'salon',que:'Silla para bebé',n:D.bebes},
+   {area:'caja',que:D.cuenta=='una'?'Una sola cuenta para la mesa':'Cuentas separadas',nota:'Son '+(D.gente||D.personas)+' personas'}]},
+  {id:'afan',t:'Comemos con afán',d:'Lo más rápido, y la cuenta lista',k:'con afan|(?:tengo|tenemos|vamos|voy|estoy|estamos|andamos|venimos|vengo)(?: \\w+)?(?: de| con)? afan|(?:comer|almorzar|cenar|algo) (?:bien |muy )?rapido|lo (?:que salga )?mas rapido|(?:tengo|tenemos|toca|nos toca|me toca) (?:que )?(?:salir|irnos|irme|volver)',pide:[
+   {campo:'hora',tipo:'hora',entre:[11,23],voz:'re-afan',t:'¿A qué hora tenés que salir?'},
+   {campo:'mesa',tipo:'lugar',lee:(t,es)=>es&&RECADO._prueba.sitio(' mesa '+t.replace(/^(?:(?:en|a|la|el|es|estoy|numero|mesa) )+/,'')+' ').t||null,t:'¿En qué mesa estás?'},
+   {campo:'llevar',tipo:'si',t:'Si algo no alcanza, ¿te lo empacan?',lee:t=>/\bempac\w+|para llevar\b/.test(t)?true:null}],
+   tareas:D=>[
+   {area:'salon',que:'Decir qué plato sale más rápido',para:0,nota:'Tienen que salir a una hora fija'},
+   {area:'cocina',que:'Avisar si algo no alcanza a salir',para:D.para-30*6e4},
+   D.llevar&&{area:'cocina',que:'Empacar lo que falte',para:D.para-10*6e4},
+   {area:'caja',que:'Tener la cuenta lista',para:D.para-15*6e4}]}],
+  siNadie:'Acercate a la caja'},
+ frases:{'re-cumple':'¡Uy, qué rico celebrar aquí! ¿Cuántos son?','re-alergia':'¿Alguien en la mesa tiene una alergia? Así la cocina lo sabe desde antes.','re-grupo':'¡Entre más, mejor! ¿Cuántos son en total?','re-afan':'Tranqui, le aviso a la cocina. ¿A qué hora tenés que salir?','reserva-wa':'Escaneá el código, completá cuántos son, qué día, y a qué hora, y mandanos el mensaje.'},
  // lo que presenta en las otras pantallas: título, detalle, foto, gesto y lo que dice
  promos:[['Arroz atollado', 'El propio del Valle.', 'platos/atollado.webp', 'sorpresa', '¿Ya oliste ese arroz atollado? Pedilo en el robot, y sale derecho de la cocina.'], ['Empanadas con ají', 'Para ir picando mientras llega lo demás.', 'platos/empanadas.webp', 'guino', 'Mientras llega lo demás, una empanadita con ají no le hace mal a nadie.'], ['Cholado bien frío', 'Con todas las frutas.', 'platos/cholado.webp', 'ama', '¿Mucho calor? Un cholado bien frío, con todas las frutas. Pedilo en el robot.']],
  vitrina:[['Pedí hablando','Dos empanadas y un jugo. Así de fácil.','platos/empanadas.webp',''],['Arroz atollado','El propio del Valle.','platos/atollado.webp','asiente'],['Chuleta valluna','Más grande que el plato.','platos/chuleta.webp','sorpresa'],['Va derecho a la cocina','Sin filas y sin enredos.','platos/hamburguesa.webp','guino'],['¿Algo dulce?','Cholado con todas las frutas.','platos/cholado.webp','ama']]};
+// cuántas personas: «una reunión de diez» o «un grupo de quince» son diez y quince, no una. 0 = lo dijo sin número, y se pregunta
+NEG.gente=(t,es)=>{if(es)return null;const W='dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(' '),X={veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,ochenta:80,cien:100},R=new RegExp('\\b(?:(?:somos|seremos|son|para|de|con|como|unos|unas|venimos|vienen|vamos|las) )('+[...W,...Object.keys(X)].join('|')+'|\\d{1,3})\\b(?! (?:de la|y media|am|pm|minutos?|horas?|mesas?|tortas?|dias?|noches?|anos?))','g');for(const m of t.matchAll(R)){if(/\b(?:a|para|de|tipo) las $/.test(t.slice(0,m.index+m[0].length-m[1].length)))continue;const n=/^\d/.test(m[1])?+m[1]:X[m[1]]||W.indexOf(m[1])+2;if(n>1)return n}return/\b(?:para|somos|de|son|como) un[ao]?\b/.test(t)?0:null};
+// «cuentas separadas» no arma un plan de siete preguntas: es un recado de una línea, para la mesa
+{const p0=NEG.primero;NEG.primero=(t,t0,s)=>{if(p0&&p0(t,t0,s))return true;if(!window.RECADO||pantalla.startsWith('re-')||t.split(' ').length>12||!/\b(?:cuentas? (?:separadas?|aparte|por separado)|cada (?:uno|quien) paga lo suyo)\b/.test(t)||/\b(?:junt\w+ (?:las |dos |tres )?mesas|cumple\w*|celebr\w+|puedo|pueden|se puede|hacen)\b/.test(t))return false;RECADO.libre(s||t0||t);return true}}

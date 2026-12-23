@@ -67,4 +67,49 @@ globalThis.NEG={id:'entrenador',orden:15,nombre:'Tarumá',rubro:'Entrenamiento d
  promos:[['Un pantallazo no es un pago', 'Confirmá siempre en la cuenta del negocio.', 'fotos/entrenador/caja-3.webp', 'asiente', 'Recordá: un pantallazo no es un pago. Confirmá siempre en la cuenta del negocio.'], ['Primero se saluda', 'Después se ofrece.', 'fotos/entrenador/ventas-2.webp', 'guino', 'Antes de ofrecer, saludá. Un buen saludo abre la venta.'], ['¿Te falta una lección?', 'El robot te la explica.', 'fotos/entrenador/primer-4.webp', 'muestra', '¿Te falta una lección? Acercate al robot, y la hacés en un momentico.']],
  vitrina:[['¿Primer día?','Yo te enseño el puesto, paso a paso.','fotos/entrenador/primer-4.webp','muestra'],['Aprendé atendiendo','Yo hago de cliente. Vos practicás.','fotos/entrenador/ventas-2.webp','guino'],['Un pantallazo no es un pago','Lección de caja, en dos minutos.','fotos/entrenador/caja-3.webp','asiente'],['¿Quién ya aprendió?','El avance del equipo, a la vista.','','muestra']],
  gestos:{puestos:['muestra'],logro:['muestra'],hola1:['muestra']},
- frases:{nombre:'Primero, decime tu nombre. O escribilo aquí.',quien:'Soy el robot que entrena al personal nuevo. Me podés hablar, o tocar la pantalla.',preguntas:'Preguntame lo que te esté enredando en el turno.',chao:'¡Que te rinda el turno! Aquí seguimos.',bien:'¡Muy bien, y con ganas de enseñar! ¿Por dónde empezamos?',persona:'¡Claro! Ya le aviso a la persona encargada. Si preferís el celular, escaneá el código.',avisado:'¡Listo! Ya le avisé a la persona encargada. En un momento viene.'}};
+ // lo que una persona del local puede hacer por quien está aquí (comun/recado.js)
+ recados:{lugar:{t:'¿Dónde estás?',tipo:'fijo',fijo:'Al lado del robot',ops:[['Caja','(?:en |de |para |a )(?:la )?caja'],['Mostrador','mostrador|vitrina'],['Bodega','(?:en |de |para |a )(?:la )?bodega'],'Entrada']},
+  areas:{encargado:'Persona encargada',caja:'Caja',bodega:'Bodega',aseo:'Aseo y mantenimiento'},
+  boton:'Pedirle al equipo',ej:'Relevo, sencillo, bolsas, reportar un daño…',
+  cosas:[
+  {id:'relevo',n:'Que me releven',v:'que me releven un momento',max:1,aviso:1,area:'encargado',k:'(?<!\\b(?:quien|si|cuando|como)(?: \\w+)? )(?:relev|cubr|reemplac|reemplaz)\\w+(?! (?:el (?:lunes|martes|miercoles|jueves|viernes|sabado|domingo)|manana))(?: (?:un (?:momento|momentico|rato|ratico|minuto)|en (?:la |el )?\\w+))?|relevo(?: en (?:la |el )?\\w+)?|(?:quien|alguien) (?:que )?(?:me )?(?:cubra|releve|reemplace)(?! (?:el|los|manana))|voy al bano y (?:no hay|quien) \\w+'},
+  {id:'sencillo',n:'Sencillo para la caja',v:'sencillo para la caja',max:1,area:'encargado',k:'(?:se (?:me |nos )?(?:acab|agot)\\w+ (?:el |la )?|no (?:hay|tengo|queda) )?(?:sencillo|menuda)|(?:monedas|billetes)(?: (?:pequenos|de (?:dos|cinco|diez) mil))?(?: para (?:la caja|dar vueltas|las vueltas))?|(?:plata|base) para (?:dar )?(?:las )?vueltas|(?:no (?:tengo|hay) (?:para )?(?:dar )?)(?:las )?vueltas'},
+  {id:'rollo',n:'Rollo del datáfono',v:'un rollo para el datáfono',max:4,area:'caja',k:'(?:rollos?|papel) (?:de |para )?(?:el |la |del )?(?:datafono|impresora|registradora|caja|facturas)|rollos?'},
+  {id:'bolsas',n:'Bolsas y empaques',v:'bolsas',max:5,cual:1,area:'bodega',k:'bols(?:as?|itas?)|empaques?|cajas vacias|cinta|papel (?:de regalo|para envolver)'},
+  {id:'traer',n:'Traer algo de bodega',v:'que me traigan algo de bodega',max:1,aviso:1,area:'bodega',k:'(?:tra(?:igan|iga|en|er|eme|iganme|igame)|baj(?:en|ar|enme|eme)|sub(?:an|ir|anme|ime)|sac(?:ar|en|ame|anme)|mand(?:en|enme|ame)) (?:un|una|unos|unas|otr[oa]s?|mas|el|la|algo|dos|tres|cuatro|cinco)(?: \\w+){0,4} (?:de|desde) (?:la )?bodega|se (?:me |nos )?(?:acab|agot)\\w+ (?:el|la|los|las) (?:bolsas?|rollos?|cinta|papel|empaques?|cajas|esferos|etiquetas)(?: \\w+){0,3}|(?:se (?:acabo|esta acabando|agoto)|no queda|ya no hay) (?:\\w+ ){1,3}en (?:la |el )?(?:vitrina|mostrador|exhibicion|estante|estanteria|gondola)'},
+  {id:'cargar',n:'Ayuda para cargar',v:'que me ayuden a cargar una caja',max:1,aviso:1,area:'bodega',k:'(?:ayud|colabor)\\w+ (?:a |con |para )*(?:cargar|mover|levantar|alzar|bajar|subir|descargar) (?:un |una |unas |unos |esta |este |la |el |las |los )?(?:\\w+)(?: pesad[oa]s?)?|(?:la |una |esta )?caja (?:esta |es )?(?:muy )?pesada'},
+  {id:'precio',n:'Confirmar un precio',v:'que me confirmen un precio',max:1,aviso:1,area:'encargado',k:'(?:confirm|verific|revis|averigu)\\w+ (?:un |el |este |ese )?(?:precio|codigo|descuento)|(?:no (?:tiene|trae)|esta sin) (?:el )?(?:precio|codigo|etiqueta)|el codigo no (?:lee|pasa|marca)'},
+  {id:'apoyo',n:'Apoyo con un cliente',v:'apoyo con un cliente',max:1,area:'encargado',k:'ayuda con (?:un|una|el|la|este|esta|unos) client\\w+|(?:apoyo|refuerzo|una mano)(?: con (?:un|una|el|la|este|esta|los|unos) (?:client\\w+|senora?|persona|gente))?'},
+  {id:'dano',n:'Avisar un daño',v:'se dañó el datáfono',max:1,aviso:1,area:'aseo',k:'(?:avisar|reportar|informar) (?:de )?(?:un|una) (?:dano|falla|gotera)|(?:el |la |un |una )?(?:datafono|computador|impresora|registradora|lector|aire|ventilador|nevera|luz|bombillo|lampara|puerta|reja|cerradura|vitrina|estante|escalera|camara|alarma|sistema|lavamanos|inodoro|llave|vidrio)(?: \\w+){0,3} (?:no (?:sirve|funciona|prende|imprime|abre|cierra|lee|enfria|baja)|esta (?:danad|rot|apagad|trabad|floj|tapad)[oa]|se (?:dano|rompio|trabo|bloqueo|cayo|quebro|fundio))|se (?:dano|rompio|trabo|quebro|fundio) (?:el|la|un|una) (?:datafono|computador|impresora|registradora|lector|aire|ventilador|nevera|luz|bombillo|lampara|puerta|reja|cerradura|vitrina|estante|escalera|camara|vidrio)|no (?:sirve|funciona|prende|abre|cierra) (?:el|la) (?:datafono|computador|impresora|registradora|lector|aire|ventilador|nevera|luz|puerta|reja|alarma|camara)|se fue (?:la luz|el sistema)|hay (?:una )?gotera'},
+  {id:'escalera',n:'La escalera',v:'la escalera',max:1,area:'aseo',k:'(?:la |una )?escalera'},
+  {id:'proteccion',n:'Guantes o faja',v:'unos guantes',max:2,cual:1,area:'bodega',k:'guantes(?: de trabajo)?|faja|casco|tapabocas|gafas de (?:seguridad|proteccion)|botas'},
+  {id:'esfero',n:'Esfero o marcador',v:'un esfero',max:3,cual:1,area:'caja',k:'esferos?|lapiceros?|marcador(?:es)?|cosedora|ganchos|tijeras|talonarios?'},
+  {id:'limpieza',n:'Limpiar algo',area:'aseo'},
+  {id:'bano',area:'aseo'}],
+  planes:[
+  {id:'turno',t:'Voy a entregar el turno',d:'Caja, puesto, surtido y quién recibe',
+   k:'(?<!\\bcomo (?:se )?)(?:entreg|recib|cerr)\\w+ (?:el |mi |del )?(?:turno|puesto|local)|(?:entrega|cierre|cambio) de turno|cerrar (?:el )?turno',
+   pide:[
+   {campo:'hora',tipo:'hora',entre:[5,23],voz:'re-turno',t:'¿A qué hora entregás?'},
+   {campo:'puesto',t:'¿Qué puesto entregás?',ops:[['Caja','Con cuadre','Caja','caja'],['Ventas','Mostrador y vitrina','Ventas','ventas?|mostrador|vitrina|piso'],['Bodega','Con pendientes','Bodega','bodega']]},
+   {campo:'pendiente',tipo:'si',t:'¿Queda algo pendiente por contar?',lee:t=>/\b(?:sin|no hay|nada) pendientes?\b/.test(t)?false:/\b(?:queda|hay|con) (?:\w+ )?pendientes?\b/.test(t)?true:null}],
+   tareas:D=>[
+   D.puesto=='Caja'&&{area:'encargado',que:'Contar la caja entre dos',para:D.para-20*6e4,nota:'Si falta o sobra, queda anotado hoy'},
+   D.puesto!='Caja'&&{area:'bodega',que:D.puesto=='Ventas'?'Surtir lo que falte en vitrina':'Revisar los pedidos sin despachar',para:D.para-40*6e4},
+   {area:'aseo',que:'Dejar limpio el puesto: '+D.puesto.toLowerCase(),para:D.para-15*6e4},
+   D.pendiente&&{area:'encargado',que:'Recibir los pendientes en persona',para:D.para-10*6e4},
+   {area:'encargado',que:'Confirmar quién recibe el turno',para:D.para-30*6e4}]},
+  {id:'mercancia',t:'Llega mercancía',d:'Campo, manos y quién cuenta',
+   k:'(?:llega|llego|viene|va a llegar|esta llegando) (?:\\w+ )?(?:mercancia|(?:el |un )?(?:pedido|camion|proveedor|surtido))',
+   pide:[
+   {campo:'cuando',t:'¿Ya llegó?',tipo:'si',ops:[['Ya llegó','Está afuera','ya','ya|afuera|en la puerta'],['Viene más tarde','Escogés la hora','hora','mas tarde|viene|falta']],lee:(t,es)=>/\b(?:ya llego|llego (?:la|el|un|mercancia)|esta llegando|esta (?:afuera|en la puerta))\b/.test(t)||es&&/^(?:si|ya)\b/.test(t)?'ya':/\b(?:a las? \w+|manana|mediodia|en (?:\w+ ){1,3}(?:minutos?|horas?)|media hora)\b/.test(t)||es&&/^(?:no|todavia|aun)\b/.test(t)?'hora':null},
+   {campo:'hora',tipo:'hora',si:D=>D.cuando=='hora',entre:[5,22],t:'¿A qué hora llega?'},
+   {campo:'tamano',voz:'re-mercancia',t:'¿Qué tan grande viene?',ops:[['Unas pocas cajas','','poco','poc[oa]s?|pequen\\w+'],['Bastantes cajas','','harto','bastantes?|hart[oa]s?|much[oa]s?|grande'],['Cosas muy pesadas','Entre dos, o con carretilla','pesado','pesad[oa]s?']]},
+   {campo:'cubre',tipo:'si',t:'¿Hay que cubrir tu puesto?',lee:t=>/\bcubr\w+|solo en el local|sola en el local\b/.test(t)?true:null}],
+   tareas:D=>[
+   {area:'bodega',que:'Despejar el sitio para recibir',para:D.para-30*6e4},
+   D.tamano!='poco'&&{area:'bodega',que:D.tamano=='pesado'?'Dos personas y la carretilla':'Dos personas para descargar',para:D.para,nota:D.tamano=='pesado'?'Nadie levanta solo':''},
+   {area:'encargado',que:'Contar contra la factura antes de firmar',para:D.para},
+   D.cubre&&{area:'encargado',que:'Cubrir el puesto mientras tanto',para:D.para}]}],
+  siNadie:'Buscá a la persona encargada'},
+ frases:{'re-turno':'Dale, dejemos el turno en orden. ¿A qué hora entregás?','re-mercancia':'Organicémonos antes de que llegue. ¿Qué tan grande viene?',nombre:'Primero, decime tu nombre. O escribilo aquí.',quien:'Soy el robot que entrena al personal nuevo. Me podés hablar, o tocar la pantalla.',preguntas:'Preguntame lo que te esté enredando en el turno.',chao:'¡Que te rinda el turno! Aquí seguimos.',bien:'¡Muy bien, y con ganas de enseñar! ¿Por dónde empezamos?',persona:'¡Claro! Ya le aviso a la persona encargada. Si preferís el celular, escaneá el código.',avisado:'¡Listo! Ya le avisé a la persona encargada. Apenas pueda, viene.'}};

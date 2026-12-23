@@ -23,4 +23,7 @@
 .volver.flota{position:fixed;left:18px;top:14px;margin:0;z-index:60}body:has(#pu[hidden]) .volver.flota{display:none}
 .volver.cabe{flex:none;margin:0;padding:12px 22px;min-height:48px}@media(max-width:700px){.volver.cabe~#nom{display:none}.volver.cabe{padding:10px 16px;font-size:16px}}
 .volver.fila{margin:10px 18px}
+
+/* el presentador: la salida solo se ve cuando está dormido; despierto, el recorrido va limpio */
+.sale{position:fixed;right:max(18px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));z-index:60;padding:12px 6px;background:none;border:0;cursor:pointer;color:#ECEEEA;font:700 clamp(16px,1.9vmax,30px)/1.2 Manrope,Archivo,sans-serif}body:not(:has(#tv[data-e=E0])) .sale{display:none}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%}

@@ -43,6 +43,52 @@ globalThis.NEG={id:'peluqueria',orden:8,nombre:'Ondalia',rubro:'Peluquería y sp
  // lo que presenta en las otras pantallas: título, detalle, foto, gesto y lo que dice
  promos:[['¿Y si te cambiás el look?', 'Mechas, balayage o un corte nuevo.', 'fotos/peluqueria/mechas.webp', 'guino', '¿Y si hoy salís con otro look? Mechas, un color, o un corte nuevo. Preguntá en el robot.'], ['Uñas que duran', 'Semipermanentes.', 'fotos/peluqueria/unas.webp', 'sorpresa', 'Ya que estás aquí, ¿y esas uñas? Semipermanentes, y te duran más.'], ['¿Sin cita?', 'Pedí tu turno en el robot.', 'fotos/peluqueria/corte.webp', 'asiente', '¿Venís sin cita? Pedí tu turno en el robot, y yo te llamo.']],
  vitrina:[['¿Y si te cambiás el look?','Mechas, balayage o un corte nuevo.','fotos/peluqueria/mechas.webp','guino'],['Una hora para vos','Masaje con piedras calientes.','fotos/peluqueria/masaje.webp','asiente'],['¿Sin cita?','Te doy el turno, y te llamo.','fotos/peluqueria/corte.webp',''],['Uñas que duran','Semipermanente, sin descascararse.','fotos/peluqueria/unas.webp','sorpresa']],
+ // lo que una persona del local puede hacer por quien está aquí (comun/recado.js)
+ recados:{lugar:{t:'¿En qué silla estás?',tipo:'silla',n:8,ops:['Sala de espera','Lavacabezas',['Cabina de spa','cabina(?: de spa)?|camilla']]},
+  areas:{estilistas:'Estilistas',auxiliares:'Auxiliares',recepcion:'Recepción',limpieza:'Aseo'},
+  cosas:[
+  // si arde o pica en pleno servicio no es una pregunta: que alguien se asome ya
+  {id:'arde',n:'Me arde o me pica',v:'me está ardiendo el tinte',max:1,aviso:1,area:'estilistas',k:'(?:me |le )?(?:esta |estan )(?:ardiendo|picando|quemando)(?: (?:mucho|el|la|los|las|en) ?\\w*)?(?: \\w+)?'},
+  {id:'temperatura',n:'El agua está muy caliente',v:'el agua está muy caliente',max:1,aviso:1,area:'auxiliares',k:'(?:el |esta )?(?:agua|secador|plancha|toalla|cera) (?:me )?(?:esta |quedo )?(?:muy |demasiado |super )(?:caliente|fri[oa]|hirviendo)'},
+  {id:'agua',area:'auxiliares'},
+  {id:'tinto',area:'auxiliares'},
+  {id:'aromatica',area:'auxiliares'},
+  {id:'espejo',n:'Espejo de mano',v:'un espejo de mano',max:1,area:'estilistas',k:'espej(?:o|ito) (?:de mano|para (?:ver|la parte|atras)\\w*)|verme (?:por )?(?:atras|detras)'},
+  {id:'carta',n:'Carta de colores',v:'la carta de colores',max:1,gana:1,area:'estilistas',k:'cartas? de (?:colores|color|tintes|tonos)|muestrarios?|(?:los )?colores de esmaltes?|(?:los )?esmaltes'},
+  {id:'toalla',n:'Otra toalla',v:'otra toalla',area:'auxiliares',max:3},
+  {id:'cobija',area:'auxiliares',max:2},
+  {id:'revista',n:'Una revista',v:'una revista',max:2,area:'auxiliares',k:'revist(?:as?|icas?)|algo (?:para|pa) leer'},
+  {id:'cargador',area:'recepcion'},
+  {id:'musica',area:'recepcion'},
+  {id:'bano',area:'limpieza'},
+  {id:'limpieza',n:'Barrer o limpiar',v:'que limpien aquí',area:'limpieza',k:'(?:limpi|barr|trape|recoj|recog)\\w+ (?:aqui|aca|esto|(?:el |la |esta |este |un poco )*(?:piso|silla|puesto|mesa|espejo|sala|pelo|reguero|charco))|(?:sec(?:ar|an|a)|sequ(?:en|e)) (?:aqui|aca|(?:el |la |esta |este )*(?:piso|silla|puesto|mesa|reguero|charco))|(?:hay|esta lleno de|quedo) (?:mucho |much[oa] |un )?(?:pelo|reguero|charco|agua)(?: en (?:el|la) \\w+)|(?:piso|silla|puesto|mesa) (?:esta |quedo )(?:muy |todo |toda )?(?:suci|mojad|llen)[oa]|se (?:me |le |nos )?(?:rego|derramo|boto) (?:(?:el|la|un|una) )?\\w+'}],
+  planes:[
+  {id:'grupo',t:'Venimos varias a arreglarnos',d:'Boda, grado o quince, todas a tiempo',
+   k:'venimos (?:varias|todas|en grupo|(?:como )?(?:\\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez))|(?:la )?novia (?:y|con) (?:\\w+ )?(?:damas|amigas|mama|familia)|(?:las )?damas de honor|arregl\\w+ (?:a )?(?:varias|todas)|arregl(?:arnos|en|enos) (?:\\w+ )?(?:a las \\w+|para (?:la|una|el|un) (?:boda|grado|matrimonio|quince\\w*|fiesta))',
+   pide:[
+   {campo:'gente',tipo:'numero',si:D=>D.personas===0,max:20,voz:'re-grupo',t:'¿Cuántas son?'},
+   {campo:'personas',tipo:'numero',lee:(t,es)=>NEG.gente(t,es),max:20,voz:'re-grupo',t:'¿Cuántas son?'},
+   {campo:'hora',tipo:'hora',entre:[7,21],t:'¿A qué hora deben estar listas?'},
+   {campo:'que',t:'¿Qué se van a hacer?',ops:[['Peinado','','Peinado','peinad[oa]s?|peinar\\w*'],['Uñas','','Uñas','unas|manicur\\w*'],['Peinado y uñas','','Peinado y uñas','(?:peinado y unas|las dos(?: cosas)?|ambas|de todo|completo)'],['Cada una algo distinto','Lo cuadran al llegar','Distinto para cada una','distint[oa]|cada una|varias cosas']],lee:t=>/\bpeinad\w+\b/.test(t)&&/\bunas (?!damas|amigas|\w+as\b)|\bunas$|\by unas\b/.test(t)?'Peinado y uñas':null},
+   {campo:'juntas',tipo:'si',t:'¿Quieren quedar en sillas juntas?',lee:t=>/\bjuntas\b/.test(t)?true:null}],
+   tareas:D=>[
+   {area:'recepcion',que:'Confirmar cupo para '+(D.gente||D.personas),para:0,nota:'Confirmar también el valor'},
+   {area:'estilistas',que:'Repartir quién atiende a cada una',para:0,nota:D.que},
+   D.juntas&&{area:'auxiliares',que:'Sillas juntas para '+(D.gente||D.personas),para:D.para-180*6e4},
+   {area:'recepcion',que:'Revisar cómo van de tiempo',para:D.para-60*6e4,nota:'Avisarles si algo se atrasa'},
+   {area:'estilistas',que:'Último repaso al grupo',para:D.para-20*6e4}]},
+  {id:'salir',t:'Tengo que salir a una hora',d:'Que lo sepan ya, y la cuenta lista',
+   k:'(?:me )?(?:tengo|tenemos|toca|necesito|debo) (?:que )?(?:salir|irme|ir\\b(?= a las)|estar lista|estar listo|estar en)|(?:tengo|estoy|voy|vengo)(?: \\w+)?(?: de| con)? afan|(?:me van a recoger|me recogen)',
+   pide:[
+   {campo:'hora',tipo:'hora',entre:[8,21],voz:'re-salir',t:'¿A qué hora tenés que salir?'},
+   {campo:'silla',tipo:'lugar',lee:(t,es)=>es&&RECADO._prueba.sitio(' silla '+t.replace(/^(?:(?:en|a|la|el|es|estoy|numero|silla) )+/,'')+' ').t||null,t:'¿En qué silla estás?'},
+   {campo:'taxi',tipo:'si',t:'¿Te pedimos un taxi?',lee:t=>/\b(?:sin taxi|me van a recoger|me recogen|vine en (?:carro|moto))\b/.test(t)?false:/\btaxi\b/.test(t)?true:null}],
+   tareas:D=>[
+   {area:'estilistas',que:'Decirle ya si se alcanza a terminar',para:0,nota:'Tiene que salir a una hora fija'},
+   {area:'estilistas',que:'Revisar cómo va el tiempo',para:D.para-40*6e4},
+   {area:'recepcion',que:'Tener la cuenta lista',para:D.para-15*6e4},
+   D.taxi&&{area:'recepcion',que:'Pedir el taxi',para:D.para-15*6e4}]}],
+  siNadie:'Acercate a la recepción'},
  // para vender el servicio más completo y que no se pierdan citas (comun/pro.js). Valores de ejemplo: los dos primeros son los mismos de las fichas de tinte y mechas
  pro:{boton:'Planes y abonos',botonD:'Compará color, pagá y opiná',menuT:'¿Qué más querés hacer?',agenda:'Agendar mi cita',cede:'^planes y abonos$|me l[ao]s? llevo(?!.*(?:cuotas?|credito|financi|abon|separ|pag))',
   niveles:{t:'Tu color, en tres planes',boton:'Planes de color',s:'Retoque, luces o cambio total',agenda:'Agendar',nota:'Valores de ejemplo. El valor final depende del largo, y te lo dicen antes de empezar.',de:[
@@ -53,6 +99,8 @@ globalThis.NEG={id:'peluqueria',orden:8,nombre:'Ondalia',rubro:'Peluquería y sp
    medios:[{tipo:'link',n:'Tarjeta o PSE',nota:'Antes de pagar un abono, confirmá en la recepción que hay cupo.'},{tipo:'llave',n:'Llave Bre-B',nota:'Antes de pagar un abono, confirmá en la recepción que hay cupo.'}],comprobante:'en la recepción',wa:1,cita:'turno',citaFlujos:['cita'],no:'como (?:puedo|podria|se puede) pagar|(?:quiero|necesito) .+ y (?:l[ao]s? )?pag\\w+'},
   opina:1,referido:{t:'Traé a una amiga',s:'Una hidratación para cada una',d:'Una hidratación de cortesía para vos, y otra para quien venga de tu parte.',msg:'Hola. Te recomiendo Ondalia, peluquería y spa. Podés agendar con el estilista que querás. Decí que vas de parte mía.'},
   llevar:{minutos:60},marcador:1},
- get frases(){const o={'pro-niveles-dif':'La diferencia está en lo que trae cada una. Ahí las ves, lado a lado. La que está marcada, es la que más nos piden.',servicio:'¿Qué te vas a hacer? Tocá uno, o decímelo.',quien:'¿Con quién querés? Si te da igual, con quien esté libre.',escoge:'Contame, ¿para qué ocasión es?',alcanza:'Con esa plata, mirá estas.',noalcanza:'Con ese valor no tengo, pero en la recepción te cuentan de otras opciones.',turnos:'¿Para qué es el turno? Tocá uno.'};for(let i=1;i<=30;i++){o['turno-'+i]=`¡Listo! Tu turno es el ${enLetra(i)}. Yo te llamo cuando te toque.`;o['sale-'+i]=`Turno ${enLetra(i)}. ¡Te toca, pasá!`}return o}};
+ get frases(){const o={'re-grupo':'¡Qué plan tan rico! ¿Cuántas son?','re-salir':'Les aviso ya, para que se organicen con el tiempo. ¿A qué hora tenés que salir?','pro-niveles-dif':'La diferencia está en lo que trae cada una. Ahí las ves, lado a lado. La que está marcada, es la que más nos piden.',servicio:'¿Qué te vas a hacer? Tocá uno, o decímelo.',quien:'¿Con quién querés? Si te da igual, con quien esté libre.',escoge:'Contame, ¿para qué ocasión es?',alcanza:'Con esa plata, mirá estas.',noalcanza:'Con ese valor no tengo, pero en la recepción te cuentan de otras opciones.',turnos:'¿Para qué es el turno? Tocá uno.'};for(let i=1;i<=30;i++){o['turno-'+i]=`¡Listo! Tu turno es el ${enLetra(i)}. Yo te llamo cuando te toque.`;o['sale-'+i]=`Turno ${enLetra(i)}. ¡Te toca, pasá!`}return o}};
 {const E=[['cualquiera','Quien esté libre','Lo más pronto','cualquier\\w*|quien (?:este|sea)|el que (?:este|sea)|la que (?:este|sea)|me da igual|no importa|el primero|la primera'],['valentina','Valentina','Color y mechas','valentina|vale'],['camilo','Camilo','Barbería y corte','camilo'],['yuli','Yuli','Uñas y spa','yuli|yuliana']];
 NEG.flujos.cita.propios={quien:{campo:'Estilista',voz:'quien',t:()=>'¿Con quién querés?',ops:()=>E.map(e=>[e[1],e[2],e[0]]),ver:v=>E.find(e=>e[0]==v)[1],lee:(t,ahi)=>{const e=E.find(e=>new RegExp('\\b(?:'+e[3]+')\\b').test(t));return e&&(ahi||e[0]!='cualquiera'||/\b(?:con|que me atienda)\b/.test(t))?e[0]:null}}}}
+// cuántas personas: «una reunión de diez» o «un grupo de quince» son diez y quince, no una. 0 = lo dijo sin número, y se pregunta
+NEG.gente=(t,es)=>{if(es)return null;const W='dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(' '),X={veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,ochenta:80,cien:100},R=new RegExp('\\b(?:(?:somos|seremos|son|para|de|con|como|unos|unas|venimos|vienen|vamos|las) )('+[...W,...Object.keys(X)].join('|')+'|\\d{1,3})\\b(?! (?:de la|y media|am|pm|minutos?|horas?|mesas?|tortas?|dias?|noches?|anos?))','g');for(const m of t.matchAll(R)){if(/\b(?:a|para|de|tipo) las $/.test(t.slice(0,m.index+m[0].length-m[1].length)))continue;const n=/^\d/.test(m[1])?+m[1]:X[m[1]]||W.indexOf(m[1])+2;if(n>1)return n}return/\b(?:para|somos|de|son|como) un[ao]?\b/.test(t)?0:null};

@@ -10,3 +10,5 @@ h1{font-weight:300;letter-spacing:-2px;font-size:88px;line-height:1}.alto h1{fon
 
 /* pagar con código, en vertical: los tres botones en un solo renglón, para que no tapen la nota ni el título */
 #tv.alto[data-p=pro-pago] .fila{flex-wrap:nowrap;gap:14px}#tv.alto[data-p=pro-pago] .fila button{font-size:30px;padding-inline:32px;white-space:nowrap}
+/* aquí «Pedir algo a mi habitación» ya es el botón grande del inicio: el de la barra sería la misma cosa dos veces */
+#re-b{display:none!important}

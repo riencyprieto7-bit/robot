@@ -1,0 +1,10 @@
+<IfModule mod_mime.c>
+AddType application/wasm .wasm
+AddType application/octet-stream .task .tflite
+AddType text/javascript .mjs
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(wasm|task|tflite|js|mjs)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+</IfModule>

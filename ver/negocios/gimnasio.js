@@ -54,6 +54,55 @@ globalThis.NEG={id:'gimnasio',orden:10,nombre:'Zancada',rubro:'Gimnasio',sector:
  // lo que presenta en las otras pantallas: título, detalle, foto, gesto y lo que dice
  promos:[['La primera clase va por nosotros', 'Apartala en el robot.', 'fotos/gimnasio/spinning.webp', 'guino', 'La primera clase va por nosotros. Escogé el día en el robot, y venís a probar.'], ['Rumba que sí cuenta', 'Salsa, champeta y urbano.', 'fotos/gimnasio/baile.webp', 'sorpresa', 'Salsa, champeta y urbano. Esa rumba sí cuenta como ejercicio.'], ['Las pesas, a su puesto', 'Así entrenamos todos mejor.', 'fotos/gimnasio/pesas.webp', 'asiente', 'Un favorcito de la casa: al terminar, devolvé las pesas a su puesto.']],
  vitrina:[['La primera clase va por nosotros','Escogé el día, y venís a probar.','fotos/gimnasio/spinning.webp','guino'],['¿Nunca has entrenado?','Te digo por dónde arrancar.','fotos/gimnasio/entrenador.webp','asiente'],['Rumba que sí cuenta','Salsa, champeta y urbano.','fotos/gimnasio/baile.webp','sorpresa'],['Soltá el estrés','Boxeo sin contacto.','fotos/gimnasio/boxeo.webp','']],
- frases:{'pro-niveles':'Mirá los planes, lado a lado. El anual, si querés, te lo muestro a cuotas.',clase:'¿Qué querés probar? Tocá una.',escoge:'Contame, ¿cuál es tu meta?',enviada:'¡Listo! Tu clase de prueba quedó agendada. Venite con ropa cómoda, y agua.'}};
+ // lo que una persona del local puede hacer por quien está aquí (comun/recado.js)
+ recados:{lugar:{t:'¿En qué zona estás?',tipo:'fijo',fijo:'Al lado del robot',ops:[['Zona de pesas','(?:zona de |area de |en |las )(?:las )?pesas'],['Zona de cardio','(?:zona de |area de |en )(?:el )?cardio|caminadoras'],['Funcional','(?:zona |area |en )(?:de |el )?funcional'],['Salón de clases','salon(?: de clases)?'],['Vestier','vestier(?:es)?|camerinos?|duchas']]},
+  areas:{piso:'Entrenadores',recepcion:'Recepción',limpieza:'Aseo',mantenimiento:'Mantenimiento'},
+  cosas:[
+  {id:'barra',n:'Que me cuiden la barra',v:'que me cuiden la barra',max:1,aviso:1,area:'piso',k:'(?:cuid|asist|ayud|colabor|spot)\\w* (?:a |con |en )*(?:la |el |esta |este |una |un )?(?:barra|serie|ultima|press|banca|repeticion\\w*|sentadilla|levantamiento)'},
+  {id:'tecnica',n:'Que me revisen la técnica',v:'que me revisen la técnica',max:1,aviso:1,area:'piso',k:'(?:revis|corrij|corrig|mir|cuadr|ver)\\w* (?:a ver )?(?:si )?(?:la |mi |como |lo )?(?:estoy haciendo )?(?:la )?(?:tecnica|postura|forma|bien (?:el|este|la|esta) \\w+)|(?:estoy|voy) haciendo bien (?:el|este|la|esta) \\w+'},
+  {id:'maquina',n:'Cuadrar una máquina',v:'que me cuadren una máquina',max:1,aviso:1,area:'piso',k:'(?:cuadr|ajust|gradu|configur|acomod)\\w+ (?:la |esta |una |el |este |un )?(?:maquina|asiento|sillin|bici\\w*|caminadora|eliptica|escaladora|banco|polea)|no (?:se|entiendo) (?:como )?(?:se )?(?:usar|usa|usan|manejar|maneja|funciona) (?:la |esta |una |el |este )?(?:maquina|caminadora|eliptica|escaladora|polea)'},
+  {id:'falta',n:'Falta un disco o mancuerna',v:'faltan discos',max:1,aviso:1,area:'piso',k:'(?:faltan?|no (?:encuentro|hay|aparecen?)|se perdi\\w+) (?:un |una |unos |unas |el |la |los |las )?(?:otr[oa] )?(?:discos?|mancuernas?|barras?|seguros?|agarres?|cuerdas?)(?: de \\w+)?'},
+  {id:'colchoneta',n:'Colchoneta',v:'una colchoneta',max:4,area:'piso',k:'colchonetas?|tapetes?|mats?'},
+  {id:'guantes',n:'Guantes de boxeo',v:'unos guantes',max:4,gana:1,area:'piso',k:'guantes(?: de box\\w+)?|vendas'},
+  {id:'agua',area:'recepcion'},
+  {id:'cargador',area:'recepcion'},
+  {id:'locker',n:'No abre mi locker',v:'mi locker no abre',max:1,aviso:1,area:'recepcion',k:'(?:el |mi )?(?:locker|casillero|candado) (?:\\w+ ){0,2}(?:no (?:me )?(?:abre|cierra|sirve)|esta (?:trabad|danad)[oa]|se (?:trabo|dano))|no (?:me )?abre (?:el|mi) (?:locker|casillero|candado)|no (?:puedo|me deja) abrir (?:el|mi) (?:locker|casillero|candado)|(?:perdi|se me (?:perdio|quedo|perdieron)) las? llaves?(?: (?:del|de mi) (?:locker|casillero|candado))?(?! de)'},
+  {id:'danada',n:'Una máquina no sirve',v:'la caminadora no sirve',max:1,aviso:1,area:'mantenimiento',k:'(?:la |una |el |esta |este )?(?:maquina|caminadora|trotadora|eliptica|escaladora|bici\\w*|polea|guaya|pantalla|ducha|banco|prensa)(?: \\w+){0,3} (?:no (?:sirve|funciona|prende|sube|frena|calienta)|esta (?:danad|rot|floj|trabad)[oa]|se (?:dano|rompio|trabo|solto|apago)|suena (?:raro|feo|duro))'},
+  {id:'musica',area:'recepcion'},
+  {id:'aire',area:'mantenimiento'},
+  {id:'limpieza',n:'Limpiar una máquina',v:'que limpien esta máquina',area:'limpieza'},
+  {id:'bano',area:'limpieza'}],
+  planes:[
+  {id:'primer',t:'Hoy es mi primer día',d:'Te reciben, te muestran y arrancás suave',
+   k:'(?:mi )?primer dia|(?:hoy|apenas|recien) (?:arranco|empiezo|comienzo|me inscribi)|(?:me acabo|acabo) de inscribir\\w*',
+   pide:[
+   {campo:'cuando',t:'¿Ya estás aquí, o venís más tarde?',ops:[['Ya estoy aquí','Que me reciban ya','ya','ya|ya mismo|ahora|ahorita|ya (?:estoy|llegue|vine)|aqui|de una|si'],['Vengo más tarde','Escogés la hora','hora','mas tarde|a una hora|otro dia|despues|vengo luego']],lee:t=>/\b(?:a las? \w+|manana|mediodia|en (?:\w+ ){1,3}(?:minutos?|horas?)|media hora|lunes|martes|miercoles|jueves|viernes|sabado|domingo)\b/.test(t)?'hora':null},
+   {campo:'hora',tipo:'hora',si:D=>D.cuando=='hora',entre:[5,21],voz:'re-primer',t:'¿A qué hora empezás?'},
+   {campo:'que',t:'¿Con qué arrancamos?',ops:[['Un recorrido','Zonas, vestier y horarios','recorrido','recorrido|conocer|muestr\\w+|vuelta'],['Una rutina suave','Con un entrenador al lado','rutina','rutina|ejercicio|entrenar'],['Las dos cosas','','dos','las dos(?: cosas)?|ambas|todo']]},
+   {campo:'cuidado',tipo:'si',voz:'re-cuidado',t:'¿Querés contarle algo antes al entrenador?',lee:t=>/\b(?:lesion\w*|operad[oa]|hernia|embaraz\w+)\b/.test(t)?true:null}],
+   tareas:D=>{const h=D.para||Date.now();return[
+   {area:'recepcion',que:'Recibir a alguien en su primer día',para:h-10*6e4,nota:'Tener listo el locker'},
+   D.cuidado&&{area:'piso',que:'Hablar en privado antes de empezar',para:h},
+   D.que!='rutina'&&{area:'piso',que:'Recorrido por las zonas',para:h+5*6e4},
+   D.que!='recorrido'&&{area:'piso',que:'Primera rutina, suave y acompañada',para:h+(D.que=='dos'?25:10)*6e4},
+   {area:'piso',que:'Preguntarle cómo se sintió',para:h+75*6e4,nota:'Y dejar cuadrado el próximo día'}]}},
+  {id:'grupo',t:'Venimos en grupo',d:'Del trabajo o entre amigos',
+   k:'(?:vengo|venimos|somos|traigo|voy|vamos)(?: \\w+){0,2} (?:un |en |mi )?(?:grupo|equipo|combo)|(?:los|la gente|el equipo) (?:de(?:l| la| mi)? )(?:trabajo|empresa|oficina)|clase (?:solo )?para (?:nosotros|mi grupo|mi equipo|mi empresa)',
+   pide:[
+   {campo:'gente',tipo:'numero',si:D=>D.personas===0,max:60,voz:'re-grupo',t:'¿Cuántos son?'},
+   {campo:'personas',tipo:'numero',lee:(t,es)=>NEG.gente(t,es),max:60,voz:'re-grupo',t:'¿Cuántos son?'},
+   {campo:'que',t:'¿Qué quieren hacer?',ops:[['Funcional','Circuitos por parejas','Funcional','funcional|circuito'],['Rumba','Salsa y urbano','Rumba','rumba|baile|bailar|salsa'],['Boxeo','Sin contacto','Boxeo','boxe\\w+'],['Yoga','Suave','Yoga','yoga|estirar'],['Que el entrenador proponga','','Lo que proponga el entrenador','lo que sea|cualquier\\w*|propong\\w+']],lee:(t,es)=>es&&/^no se\b/.test(t)?'Lo que proponga el entrenador':null},
+   {campo:'hora',tipo:'hora',entre:[5,21],t:'¿A qué hora vienen?'}],
+   tareas:D=>[
+   {area:'recepcion',que:'Confirmar cupo para '+(D.gente||D.personas),para:0,nota:'Confirmar también el valor con el grupo'},
+   {area:'limpieza',que:'Dejar listo el espacio',para:D.para-30*6e4},
+   {area:'piso',que:'Preparar para '+(D.gente||D.personas)+': '+D.que.toLowerCase(),para:D.para-15*6e4,nota:'Preguntar si alguien necesita ir más suave'},
+   {area:'recepcion',que:'Recibir al grupo y repartir lockers',para:D.para-10*6e4}]}],
+  siNadie:'Acercate a la recepción, o a un entrenador'},
+ frases:{'re-primer':'¡Qué bueno que arrancaste! ¿A qué hora empezás?','re-cuidado':'¿Hay algo que el entrenador deba saber antes? Se lo contás en privado.','re-grupo':'¡Qué combo! ¿Cuántos son?','pro-niveles':'Mirá los planes, lado a lado. El anual, si querés, te lo muestro a cuotas.',clase:'¿Qué querés probar? Tocá una.',escoge:'Contame, ¿cuál es tu meta?',enviada:'¡Listo! Tu clase de prueba quedó agendada. Venite con ropa cómoda, y agua.'}};
 // antes que nada: el crédito no se promete, y va antes que las cuotas
 {const p0=NEG.primero,AP=/\b(?:aprueb\w+|aprob\w+|garantiz\w+ .{0,25}(?:credito|prest\w+|cuotas?|financi\w+|aprob\w+)|reportad[oa]s?|datacredito|centrales de riesgo|mal historial|me (?:niegan|negaron) (?:el |un )?credito)\b/;NEG.primero=(t,...r)=>{if(!CITA.activo()){if(AP.test(t)&&!/\b(?:ya|tengo)\b.*\baprobad[oa]\b/.test(t)){tema('aprueba');return true}}return p0?p0(t,...r):false}}
+// cuántas personas: «una reunión de diez» o «un grupo de quince» son diez y quince, no una. 0 = lo dijo sin número, y se pregunta
+NEG.gente=(t,es)=>{if(es)return null;const W='dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte'.split(' '),X={veinticinco:25,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,ochenta:80,cien:100},R=new RegExp('\\b(?:(?:somos|seremos|son|para|de|con|como|unos|unas|venimos|vienen|vamos|las) )('+[...W,...Object.keys(X)].join('|')+'|\\d{1,3})\\b(?! (?:de la|y media|am|pm|minutos?|horas?|mesas?|tortas?|dias?|noches?|anos?))','g');for(const m of t.matchAll(R)){if(/\b(?:a|para|de|tipo) las $/.test(t.slice(0,m.index+m[0].length-m[1].length)))continue;const n=/^\d/.test(m[1])?+m[1]:X[m[1]]||W.indexOf(m[1])+2;if(n>1)return n}return/\b(?:para|somos|de|son|como) un[ao]?\b/.test(t)?0:null};
+// «estoy mareado» en pleno entreno no es una pregunta: va derecho a un entrenador, con el aviso del 123
+{const p0=NEG.primero;NEG.primero=(t,t0,s)=>{if(p0&&p0(t,t0,s))return true;if(!window.RECADO||CITA.activo()||pantalla.startsWith('re-')||t.split(' ').length>9||!/\b(?:(?:me siento|se siente|estoy|esta|ando|quede|quedo) (?:\w+ )?(?:maread[oa]|mal(?! ubicad))|(?:me|se) (?:maree|mareo)|me (?:dio|esta dando) (?:un )?mareo|(?:me|le) (?:dio|esta dando) la palida|(?:voy a|tengo ganas de) vomitar)\b/.test(t)||/\bhaciendo mal\b/.test(t))return false;RECADO.libre(s||t0||t,1);return true}}
